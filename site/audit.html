@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>证据治理与审计 · heng / evidence-schema / seam-audit</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+
+<header class="site">
+  <h1>证据治理与审计</h1>
+  <p class="lede">一条共同主张：<strong>结论必须能在你不在场的时候被复核</strong>。
+  这一集群做三件事——统一证据格式、把接缝变成可数判据、给"事前说过的话"钉一个不可抵赖的时间锚。</p>
+  <nav class="top">
+    <a href="index.html">首页</a><a href="audit.html" aria-current="page">本页</a>
+    <a href="repos.html">仓库索引</a>
+    <a href="https://github.com/YIMENGLAOSHI/heng">heng ↗</a>
+    <a href="https://github.com/YIMENGLAOSHI/evidence-schema">evidence-schema ↗</a>
+    <a href="https://github.com/YIMENGLAOSHI/seam-audit">seam-audit ↗</a>
+  </nav>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>15/15</b><span>heng SMT 全域核自检</span></div>
+  <div class="kpi"><b>14/14</b><span>heng 盲登记链自检</span></div>
+  <div class="kpi"><b>20000</b><span>P-02 盲预测复核样本量</span></div>
+  <div class="kpi"><b>121</b><span>账号 GHCR 公开容器包</span></div>
+</div>
+
+<h2>heng：形式化侧的三通道交叉验证</h2>
+<p>同一个"是否存在全域反例"的判定，由三条<strong>互相独立</strong>的通道各算一遍：
+闭式推导、外部求解器、穷举。三者不一致就报警——单通道自证不算数。</p>
+<ul>
+  <li>可证性质：反例存在 ⇒ 最小反例坐标和 ≤ 1；自检含"界值承重"负向验证与
+      "求解器缺席即声明"（没装 z3 时必须明说，不许静默降级冒充三通道）。</li>
+  <li>自检 15/15 PASS，含最小反例回归与<strong>并列最小点</strong>回归。</li>
+</ul>
+
+<h2>盲登记：给"事前预言"钉一个不可抵赖的锚</h2>
+<p>风险在于自证：先知道结果，再写"我早就预测到了"。这里的做法是把预测写进哈希链，
+再用 <code>seal-git</code> 从 GitHub 活体取 blob、重算链首才落章——锚不是自填字符串。</p>
+<pre>链结构：genesis → commit ×3 → seal → reveal（6 条记录）
+seal anchor = github:YIMENGLAOSHI/heng:1f9ddb80…:ledger/blind.jsonl  verified=true</pre>
+<p>P-02 盲预测在 20000 例上裁决为 <code>supported</code>，四条结论原文要点：
+全域判定不一致数 0、最小反例坐标和越界 0、z3 通道经<strong>独立受限求值器</strong>复核无缺陷。
+最有价值的是第四条：两次运行的坐标差异数并不相同（323 vs 326）——
+根因是求解器在<strong>并列最小点</strong>上的选择差异。于是判定口径从"比坐标"改成
+"比（判定结论, 最小坐标和）"，并列另记。<span class="src">这条差异没有被藏起来，它写进了裁决文件。</span></p>
+
+<h2>物理可制造性：无头切片实测</h2>
+<p>形式化之外还要防"仿真绿、实物造不出"。用 OrcaSlicer 命令行做真切片，逐段核产物：</p>
+<table>
+<thead><tr><th>观测项</th><th class="num">值</th></tr></thead>
+<tbody>
+<tr><td>plate_1.gcode 体积</td><td class="num">1,388,339 B</td></tr>
+<tr><td>总行数</td><td class="num">62,068</td></tr>
+<tr><td>挤出段 G1</td><td class="num">36,453</td></tr>
+<tr><td>层切换 <code>;LAYER_CHANGE</code></td><td class="num">8</td></tr>
+<tr><td>换层前回零 <code>G92 E0</code></td><td class="num">8</td></tr>
+<tr><td>外壁 / 内壁段标记</td><td class="num">198 / 197</td></tr>
+</tbody>
+</table>
+<p class="src">解锁关键是把 CLI 参数语义核实清楚（<code>--slice</code> 是盘号不是线程数、
+布尔开关必须写 <code>=false</code>），而不是照抄网传命令。</p>
+
+<h2>evidence-schema 与 seam-audit</h2>
+<div class="grid">
+  <div class="card"><h3>evidence-schema</h3>
+  <p class="tag">全生态证据格式单一映射源</p>
+  <p>五级量表、SHA-256 快照、append-only 台账与状态词表。135 仓的结论登记都走同一套格式，
+  避免"每个项目自己定义成功"。<br>
+  当前状态：PR #70（R6 全域核口径 + 17 判例）CI 三项全绿、<strong>尚未合并</strong>——
+  依赖它的盲预测 P-01 因此仍待裁决，没有为了赶进度先合。</p></div>
+  <div class="card"><h3>seam-audit</h3>
+  <p class="tag">通用接缝审计器</p>
+  <p>把"分块生成再拼接"的接缝变成可数判据（源自乐谱气口工程的泛化）。
+  泄露门（leak gate）已并入 CI，并做了负向对照：拆掉门必须能让测试挂掉。</p></div>
+  <div class="card"><h3>observer-method-gardener</h3>
+  <p class="tag">方法卡与证据边界</p>
+  <p>来源感知的方法卡 + 证据边界测试：限定每条方法"能说到什么程度"。</p></div>
+</div>
+
+<h2>流动拓扑存储：一次被自己推翻的结论</h2>
+<p>这个仓库最值得看的是它的<strong>更正过程</strong>，而不是结论：</p>
+<ul>
+  <li>C-4~C-8 证伪了原先"1 比特"的说法；</li>
+  <li>C-9 用标准方法极限实验<strong>推翻"1 比特天花板"</strong>：在 λ₂/聚类系数平衡码本下，
+      抗单顶点丢失的 2 比特成立（0.63）；</li>
+  <li>诚实定位：<span class="ok">唯一图标识成立</span>（n≤6 谱+度序列 100% 区分）、
+      <span class="bad">"抗原子丢失的鲁棒存储"被证伪</span>、
+      仅单条边删除下有弱 2 比特信号（0.5385，基线 0.25，原理验证级）。</li>
+</ul>
+<p>状态字段直接写成 <code>CORRECTED → RE-VERIFIED</code>——先前的过度声称被自己按回去重测。</p>
+
+<footer class="site">
+本页数字来源：<code>heng</code>（<code>src/smt.py</code> / <code>src/blind.py</code> selftest、
+<code>ledger/blind.jsonl</code> 6 条、<code>ledger/adjudication-P-2026-12-24-02.json</code>）、
+OrcaSlicer 无头切片产物计数、GitHub API（PR #70 状态、GHCR 包数）、
+<code>flow-topological-storage</code> README 与 C-9 结果。
+分级：<span class="ok">L1 实测</span>（切片/计数）与 <span class="ok">L2 机器可复核</span>（链哈希、三通道）。
+</footer>
+</div></body></html>

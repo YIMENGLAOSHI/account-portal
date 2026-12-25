@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乐谱与声音工程 · ScoreIR / 退潮</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+
+<header class="site">
+  <h1>通用乐谱 IR 与声音工程</h1>
+  <p class="lede"><code>score-universal-ir</code>：规则即数据的双向无损编解码 + 跨语料库 AI 桥接。
+  任意记谱法以声明式规则接入，不靠"给模型多写几个提示词"。
+  本页数字全部取自交付目录里的实测 JSON，可逐项复算。</p>
+  <nav class="top">
+    <a href="index.html">首页</a><a href="music.html" aria-current="page">本页</a>
+    <a href="repos.html">仓库索引</a>
+    <a href="https://github.com/YIMENGLAOSHI/score-universal-ir">源码 ↗</a>
+    <a href="https://github.com/YIMENGLAOSHI/bloom-scores">十四套件 ↗</a>
+  </nav>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>395</b><span>《退潮》音符数（机器统计）</span></div>
+  <div class="kpi"><b>0.43</b><span>高潮相对位置（改稿前 0.089）</span></div>
+  <div class="kpi"><b>−16.0</b><span>母带 LUFS（目标 −16）</span></div>
+  <div class="kpi"><b>0.0</b><span>削波比例</span></div>
+  <div class="kpi"><b>997</b><span>语料库比对样本数（防记忆抄写）</span></div>
+</div>
+
+<h2>为什么记谱需要一层 IR</h2>
+<p>把 MIDI、五线谱、减字谱、吉他六线谱、气口/演奏法标记塞进一个 if-else 里，
+是这类系统腐化的标准路径。ScoreIR 的做法是把每种记谱法写成<strong>数据化的规则</strong>，
+编解码器只有一套：加一种谱法 = 加一份规则，而不是改引擎。
+往返无损（<code>decompile → compile</code> 逐字一致）由 CI 断言，不靠人眼看。</p>
+
+<h2>《退潮》：一次可量化的改稿</h2>
+<p>初版的问题是结构性的——高潮来得太早且没有生长感。改稿不是凭感觉，而是把它变成
+可测的量：</p>
+<table>
+<thead><tr><th>指标</th><th class="num">改稿前</th><th class="num">改稿后</th><th>口径</th></tr></thead>
+<tbody>
+<tr><td>高潮相对位置</td><td class="num">0.089</td><td class="num"><b>0.430</b></td>
+    <td>能量峰值时刻 / 总时长（1.0 s 帧，136 帧）</td></tr>
+<tr><td>积分响度 LUFS</td><td class="num">−20.49</td><td class="num">−16.00</td><td>母带链目标 −16</td></tr>
+<tr><td>真峰 dBTP</td><td class="num">−2.6</td><td class="num">−1.82</td><td>天花板 −1.0 之内</td></tr>
+<tr><td>响度范围 LRA</td><td class="num">34.4</td><td class="num">34.3</td><td>动态没被压掉</td></tr>
+<tr><td>削波比例</td><td class="num">0.0</td><td class="num">0.0</td><td>无新增削波</td></tr>
+<tr><td>QA flags</td><td class="num">—</td><td class="num"><span class="ok">[]</span></td><td>规则集五条全过</td></tr>
+</tbody>
+</table>
+
+<h3>演奏可信度（钢琴采样域）</h3>
+<table>
+<thead><tr><th>检查</th><th class="num">结果</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>音域落在真实钢琴采样内</td><td class="num">MIDI 45–81，越界 <b>0</b></td>
+    <td>不写弹不出来的音</td></tr>
+<tr><td>最近录音根音偏差</td><td class="num">中位 1 半音，最大 1</td>
+    <td>未移调超 1 半音的比例 0.0%</td></tr>
+<tr><td>力度分层命中</td><td class="num">15 / 15</td><td>velocity 11–126 覆盖全部采样层</td></tr>
+<tr><td>响度-音色相关 r</td><td class="num">+0.617</td>
+    <td>弹得越重音色越亮——符合真实钢琴行为（每 10 dB 质心位移 0.449）</td></tr>
+<tr><td>防"记忆抄写"比对</td><td class="num"><span class="ok">PASS</span>，最长雷同 0 音</td>
+    <td>阈值 0.3、最少连读 8 音，比对 997 份语料演奏</td></tr>
+</tbody>
+</table>
+
+<div class="note warnline">
+诚实标注：音频 QC 阈值文件里写着 <code>provisional_thresholds: true</code>——
+这些门限是本工程设定的，不是行业强制标准；母带判断以"无削波 + 动态保留 + 目标响度达成"
+为限，<strong>不声称</strong>已按唱片工业流程送审。采样库为
+Salamander Grand Piano V3（Alexander Holm，30 根音 × 16 力度层），
+出处随 <code>sample-library-provenance.json</code> 一并交付；成品按 CC-BY 署名。
+</div>
+
+<h2>关联工程</h2>
+<div class="grid">
+  <div class="card"><h3>bloom-scores</h3><p class="tag">十四套件</p>
+  <p>MIDI + 总谱 PDF + 制作报告成套交付（母带另存）。</p></div>
+  <div class="card"><h3>seam-audit</h3><p class="tag">从气口工程泛化</p>
+  <p>把"分块生成再拼接"的接缝变成可数判据——最初就是为乐谱气口做的，
+  后来抽成通用审计器并入 CI 的泄露门。</p></div>
+  <div class="card"><h3>duanxian</h3><p class="tag">越界音区核查</p>
+  <p>103 音全量扫描后确认是设计意图，只补谱头说明未改音符——
+  教训是"报越界前必须全量扫描，不能抽样下结论"。</p></div>
+</div>
+
+<footer class="site">
+本页数据源：<code>tui-chao-master-metrics.json</code>、<code>tui-chao-audio-qc.json</code>、
+<code>sample-library-provenance.json</code>、<code>piano__tui-chao.json</code>。
+分级：母带与谱面统计为 <span class="ok">L1 实测</span>（本机渲染链产出），
+音色"好听与否"不在本页声称范围内。
+</footer>
+</div></body></html>

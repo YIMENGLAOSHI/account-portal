@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YIMENGLAOSHI 项目矩阵 · 千界花园与工程集群</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+
+<header class="site">
+  <h1>YIMENGLAOSHI 项目矩阵</h1>
+  <p class="lede">六个工程集群、一百多个仓库，共同的目标只有一个：
+  把「AI 产出的结论」变成<strong>可复核、可复跑、可追责</strong>的工程产物。
+  统计快照：<!--SNAP:BEGIN--><code>2026-12-25T13:40:45Z</code>（GitHub API 快照，135 仓）<!--SNAP:END--></p>
+  <nav class="top">
+    <a href="index.html" aria-current="page">首页</a>
+    <a href="vehicle-ir.html">载具中间表示</a>
+    <a href="bioir.html">跨物种基因契约</a>
+    <a href="music.html">乐谱与声音</a>
+    <a href="sylva.html">形式化与精密拟合</a>
+    <a href="audit.html">证据治理</a>
+    <a href="garden.html">花园研究体系</a>
+    <a href="repos.html">全量仓库索引</a>
+  </nav>
+</header>
+
+<div class="kpis">
+<!--STATS:BEGIN-->
+<div class="kpi"><b>135</b><span>公开仓库（快照）</span></div>
+<div class="kpi"><b>1</b><span>载具与实时裁决</span></div>
+<div class="kpi"><b>4</b><span>跨物种基因契约</span></div>
+<div class="kpi"><b>2</b><span>乐谱与声音工程</span></div>
+<div class="kpi"><b>10</b><span>形式化与精密拟合</span></div>
+<div class="kpi"><b>5</b><span>证据治理与审计</span></div>
+<div class="kpi"><b>63</b><span>花园研究治理体系</span></div>
+<!--STATS:END-->
+</div>
+
+<h2>集群</h2>
+<div class="grid">
+  <div class="card">
+    <h3><a href="vehicle-ir.html">载具与实时裁决</a></h3>
+    <p class="tag">vehicle-universal-ir · PyPI <code>vehicle-ir</code></p>
+    <p>物理量裁决与底盘解耦：一个确定性内核管所有载具，模型永不进控制链。
+    已发 PyPI、有镜像、有 Lean 小核、有两个行业闭环（铁路重载、塔吊防摇）。</p>
+  </div>
+  <div class="card">
+    <h3><a href="bioir.html">跨物种基因契约</a></h3>
+    <p class="tag">bioir-spec · genome-evolution-platform</p>
+    <p>把基因组数据交换变成有版本、有黄金向量、有对抗变异负载的契约；
+    v0.2 由实测漏洞加固，v0.3 加入语用内核。附跨物种迁移实验骨架与论文。</p>
+  </div>
+  <div class="card">
+    <h3><a href="music.html">乐谱与声音工程</a></h3>
+    <p class="tag">score-universal-ir · bloom-scores</p>
+    <p>规则即数据的通用乐谱 IR（双向无损往返）+ 十四套件乐谱工程 +
+    单曲《退潮》的高潮位置量化改稿与母带指标。</p>
+  </div>
+  <div class="card">
+    <h3><a href="sylva.html">形式化与精密拟合</a></h3>
+    <p class="tag">TOE-SYLVA · PFE · sylva-proven-corpus</p>
+    <p>可审查的数学物理与形式化研究工程：机器证明、批量平凡定理语料、
+    以及跨平台确定性踩坑的成套治理。</p>
+  </div>
+  <div class="card">
+    <h3><a href="audit.html">证据治理与审计</a></h3>
+    <p class="tag">heng · evidence-schema · seam-audit</p>
+    <p>主张-证据的单一映射源、通用接缝审计器（把"分块生成再拼接"的接缝变成可数判据）、
+    带 Git 锚的盲预测登记，以及无头切片对物理可制造性的真验证。</p>
+  </div>
+  <div class="card">
+    <h3><a href="garden.html">花园研究治理体系</a></h3>
+    <p class="tag">garden-* 24 条线 · bloombloomgarden</p>
+    <p>预注册 → 实验 → 零模型 → 五态判定 → null 登记 → 元审计的公共底座；
+    外加工程相互作用模拟器与 sim-to-real 保真度量化协议。</p>
+  </div>
+</div>
+
+<h2>证据强度分级（本站的统一口径）</h2>
+<p>每个项目页都会标明其结论属于哪一级，绝不混用：</p>
+<table>
+<thead><tr><th>级别</th><th>含义</th><th>典型</th></tr></thead>
+<tbody>
+<tr><td class="ok">L1 实测</td><td>由真实设备/真实系统运行产生，且给出复跑命令</td>
+    <td>无头切片 G-code 逐层计数、装包后自检</td></tr>
+<tr><td class="ok">L2 机器证明 / 确定性复算</td><td>闭式公式或形式化证明，任何人可重算得同值</td>
+    <td>刹车距离公式、Lean 定理、蒸馏表哈希</td></tr>
+<tr><td class="warn">L3 文献锚定</td><td>参数取自公开文献，带出处，但非本仓实测</td>
+    <td>轮轨粘着规程口径、制动波速、Polach 形式</td></tr>
+<tr><td class="warn">L4 机理仿真（FIXTURE_ONLY）</td><td>注入偏差的仿真器上验证方法与判定，不是现实验证</td>
+    <td>铁路 μ 修正环基线、气态存储复现</td></tr>
+<tr><td class="bad">L5 未核实</td><td>转述信息，仅记录不作为证据</td>
+    <td>外部厂商宣传口径、他人成果细节</td></tr>
+</tbody>
+</table>
+
+<div class="note warnline">
+<strong>本站不声称：</strong>任何功能安全能力（无 ISO 26262 / SOTIF / 21434 论证）、
+任何"已在真实车辆/真实线路/真实临床"上验证、任何医疗或法律建议。
+仿真与机理验证不等于上车许可；页面里出现的每个数字都注明了它属于上面哪一级。
+</div>
+
+<div class="note">
+<strong>可复算入口：</strong>所有仓库公开，多数带 CI。想核对而不是只看结论，
+从 <a href="repos.html">全量仓库索引</a> 进任意仓库的 Actions 与测试目录即可。
+</div>
+
+<footer class="site">
+本页由 <code>build_site.py</code> 从 <code>data/repos.json</code> 生成统计，内容页数字逐项核对后手工写入。
+仓库描述摘自 GitHub <code>description</code> 字段，属各仓库自我声明。
+</footer>
+</div></body></html>

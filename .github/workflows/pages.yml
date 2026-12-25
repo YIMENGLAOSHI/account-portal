@@ -1,0 +1,41 @@
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # 站点是"已构建产物 + 可复现脚本"：CI 里重跑一次构建，确保
+      # data/repos.json 与仓库内的 site/ 对得上（不一致就红，防页面数字漂移）
+      - name: 重建并比对
+        run: |
+          cp -r site /tmp/site_committed
+          python3 build_site.py
+          diff -r /tmp/site_committed site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

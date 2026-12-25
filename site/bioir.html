@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨物种基因契约 · BioIR Spec</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+
+<header class="site">
+  <h1>BioIR — 跨物种基因组数据通用表示契约</h1>
+  <p class="lede"><code>bioir-spec</code>：v0.1 实测漏洞 → v0.2 加固 → v0.3 语用内核。
+  零依赖校验器 + 黄金向量 + 对抗变异负载，CI 跑真校验。</p>
+  <nav class="top">
+    <a href="index.html">首页</a><a href="bioir.html" aria-current="page">本页</a>
+    <a href="repos.html">仓库索引</a>
+    <a href="https://github.com/YIMENGLAOSHI/bioir-spec">源码 ↗</a>
+  </nav>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>v0.3</b><span>契约版本（schema + 语用内核）</span></div>
+  <div class="kpi"><b>32</b><span>黄金向量（v0.2 16 → v0.3 32）</span></div>
+  <div class="kpi"><b>8</b><span>硬规则 H1–H5 / S1 / G1–G3</span></div>
+  <div class="kpi"><b>240</b><span>跨物种迁移夹具（40 家族切分）</span></div>
+</div>
+
+<h2>为什么需要一层契约</h2>
+<p>基因组数据的交换格式散落在各工具链里：同一个"变异"在不同来源的字段名、
+坐标基准、单位与缺失值语义都不一样。没有契约层，下游任何统计结论都可能
+只是格式误解。BioIR 的做法是把语义写进可校验的约束，并且用<strong>对抗样本</strong>
+证明约束真的在拦东西。</p>
+
+<h2>规则分层</h2>
+<table>
+<thead><tr><th>规则</th><th>管什么</th><th>级别</th></tr></thead>
+<tbody>
+<tr><td>H1–H5</td><td>硬性结构约束（坐标、单位、必填、枚举、互斥）</td><td><span class="ok">L2 可机器判定</span></td></tr>
+<tr><td>S1</td><td>载荷一致性（变异与参考序列的对应关系）</td><td><span class="ok">L2</span></td></tr>
+<tr><td>G1–G3</td><td>语用内核（上下文/省略/意图：同一份数据在不同用途下的合法边界）</td><td><span class="warn">L2 规则化，语义范围仍在收</span></td></tr>
+</tbody>
+</table>
+<p>v0.2 的加固不是"加字段"，而是每条规则配<strong>变异负载</strong>：把合法实例改坏一处，
+校验器必须报错；改对了不报，就是假绿。v0.3 修掉一个真实缺陷——
+<code>patternProperties</code> 的实现把整串匹配（fullmatch）误当子串匹配（search），
+会让非法键名混过校验。</p>
+
+<h2>跨物种迁移实验骨架（<span class="warn">L4 合成夹具</span>）</h2>
+<p>结果文件自带戳记，原话是：<em>"合成 fixture，非真实生物学数据；数字不得脱离本戳引用"</em>
+（<code>fixture_only: true</code>，seed <code>20261224</code>，240 条记录 / 40 个基因家族）。
+切分按<strong>家族分组</strong>（28 标定 / 12 留出），另有一组按<strong>演化支整体留出</strong>的
+外部泛化检验——近缘序列同时出现在两侧这种最容易骗过自己的做法，在这里做不到。</p>
+<table>
+<thead><tr><th>层</th><th>特征</th><th class="num">留出准确率</th><th class="num">错误迁移率</th></tr></thead>
+<tbody>
+<tr><td>L1 仅序列相似</td><td><code>seq_sim</code></td><td class="num">0.6389</td><td class="num">0.4828</td></tr>
+<tr><td>L2 仅同源</td><td><code>homolog</code></td><td class="num">0.6250</td><td class="num">0.0000</td></tr>
+<tr><td><b>L3 全上下文（契约形态）</b></td><td>seq + homolog + 表达保守 + 调控保守</td>
+    <td class="num"><b>0.7500</b></td><td class="num">0.3448</td></tr>
+</tbody>
+</table>
+<p>L3 相对 L1 / L2 的差值为 <b>+0.1111 / +0.125</b>；演化支整体留出时（Primate 支）
+L1 掉到 0.4524——<strong>这说明"只靠序列相似"在跨支情形下最先崩</strong>，
+是契约里保守性字段该存在的理由。它<em>不</em>说明真实生物学迁移性能：数字来自合成夹具。</p>
+<p>泄漏防护是测试化的：<code>tests/test_leakage.py</code> 断言分组切分不可穿越；
+CI 零依赖，任何人在无网络环境可复跑。</p>
+
+<h2>论文与出处纪律</h2>
+<p>随仓库发布论文双版本（内部版 + 通俗版）、<code>MANIFEST</code>、引用核验表与数字对照表。
+关键数字坚持一手来源：例如"2.75 g/kg"标注为 PNAS 原文（<span class="ok">L1 一手文献</span>），
+而不是从二手综述转抄。外部动态（如某生物信息大模型）单独放在
+<code>docs/EXTERNAL-LANDSCAPE.md</code>，按<strong>多源已证 / 单源待证 / 未证</strong>三层记录，
+并明确"暂不能作为外部对照基准"的判断理由。</p>
+
+<h2>关联项目</h2>
+<div class="grid">
+  <div class="card"><h3>genome-evolution-platform</h3>
+    <p class="tag">v1.0.0 + DOI</p>
+    <p>跨物种基因组演化研究平台，桥接 <code>ctdna-modeling</code> 的聚合结论；已发版本与 DOI。</p></div>
+  <div class="card"><h3>evidence-schema</h3>
+    <p class="tag">证据格式单一映射源</p>
+    <p>五级量表、SHA-256 快照、状态词表——BioIR 的结论登记走同一套格式。</p></div>
+</div>
+
+<footer class="site">
+本页内容核对自 <code>bioir-spec</code> 仓内 schema、<code>conformance</code> 向量、
+<code>experiments/cross-species-transfer</code> 与 <code>docs/papers</code>。
+生物学结论本身不在本页声称——本页只描述"数据交换契约与其校验"。
+</footer>
+</div></body></html>

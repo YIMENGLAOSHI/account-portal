@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>形式化与精密拟合 · TOE-SYLVA / PFE</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+
+<header class="site">
+  <h1>形式化与精密拟合工程</h1>
+  <p class="lede">这一集群把"能算"和"能证"分开管理：机器证明走 Lean，数值拟合走工程方法学，
+  两者之外还有一条同样重要的线——<strong>让计算结果在不同平台上逐位可复现</strong>。</p>
+  <nav class="top">
+    <a href="index.html">首页</a><a href="sylva.html" aria-current="page">本页</a>
+    <a href="repos.html">仓库索引</a>
+    <a href="https://github.com/YIMENGLAOSHI/TOE-SYLVA">TOE-SYLVA ↗</a>
+    <a href="https://github.com/YIMENGLAOSHI/PFE">PFE ↗</a>
+  </nav>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>Lean</b><span>主语言标注（TOE-SYLVA 仓库自述）</span></div>
+  <div class="kpi"><b>251</b><span>PFE 提交数（已归档只读）</span></div>
+  <div class="kpi"><b>28.8 万</b><span>语料条目（仓自述，未在此复核）</span></div>
+  <div class="kpi"><b>3</b><span>跨平台确定性根因（已治理）</span></div>
+</div>
+
+<h2>自我设限写得很明白</h2>
+<div class="note">
+仓库原文：<em>"SYLVA 不是已经完成的万物理论，也不以文件数、定理数或综述数证明物理真实性。"</em>
+——这句话是这一集群的入场券。审计入口（全仓库共识与自洽性矩阵、权威来源清单）与
+论文规范 v1.0、论文编目都在仓内可查，不靠外部宣传。
+</div>
+<p class="src">本页对 TOE-SYLVA / PFE 只做<strong>定位与治理</strong>层面的介绍；
+其中的物理主张属 <span class="bad">L5</span>——本站不代为背书，也不复述其结论强度。</p>
+
+<h2>卫星仓</h2>
+<div class="grid">
+  <div class="card"><h3>PFE — Precision Fitting Engineering</h3>
+    <p class="tag">已归档（只读）· 最后推送 2026-11-28 · 251 次提交</p>
+    <p>代理模型（用拟合模型安全、可信地替代昂贵仿真或真实实验）的方法论体系。
+    自我定位是"工程工具，不是物理理论"。</p></div>
+  <div class="card"><h3>sylva-proven-corpus</h3>
+    <p class="tag">批量平凡定理语料</p>
+    <p>仓自述 28.8 万条 <code>SYLVA_Proven*</code> 平凡定理 + 生成器源码。
+    体积大、批量生成，因此尤其需要下面那套可复现治理。</p></div>
+  <div class="card"><h3>sylva-papers</h3>
+    <p class="tag">论文 corpus 与血缘登记</p>
+    <p>论文/投稿/审计材料，以及 papers ↔ Lean 的血缘登记——
+    让"论文里的一句话"能回查到"哪个形式化产物支撑它"。</p></div>
+</div>
+
+<h2>跨平台确定性：三个真实根因</h2>
+<p>批量形式化/数值工程最容易死在"本地绿、CI 红"。这三类问题各被踩到、定位并治理过一次：</p>
+<table>
+<thead><tr><th>根因</th><th>表现</th><th>治理</th></tr></thead>
+<tbody>
+<tr><td>工作目录被写进产物</td>
+    <td>回执里落成本机绝对路径，CI 得到 Linux 路径 → 逐位比对失败</td>
+    <td>只保留末两级目录名；重算后未变部分哈希逐一相同</td></tr>
+<tr><td>浮点末位噪声</td>
+    <td>本机 <code>1.499999999999999</code>、CI <code>1.5</code>，报告值比对失败</td>
+    <td>报告值统一 <code>round(x, 12)</code>，判定仍用原始值 + 容差，两者不混用</td></tr>
+<tr><td>有符号零</td>
+    <td>同一 <code>-1e-17</code> 在 Windows 打印 <code>-0.0</code>、Linux 打印 <code>0.0</code></td>
+    <td>输出前 <code>+ 0.0</code> 归一</td></tr>
+</tbody>
+</table>
+<p>同一类问题在别的仓也出现过：换行符（新仓一律显式声明行尾策略）、
+哈希种子（并列排序必须给确定性 tie-break）、以及"本地镜像与 CI 各写一份规则"导致的漂移
+——现在镜像工具的白名单<strong>直接从 CI 配置解析</strong>，杜绝两份规则。</p>
+
+<h2>收讫链纪律</h2>
+<p>这一集群的架构特点：核心哈希一旦变化，必须沿链重钉——引用它的规范文件、
+收讫表、状态文档、结果 JSON 与一致性探针断言全部同步更新，然后逐份
+<code>--verify-receipt</code> 通过才算完成。<strong>不允许只改一处</strong>，
+因为那会让"已复核"变成假陈述。这条纪律同样适用于本页引用的其他仓。</p>
+
+<footer class="site">
+本页定位信息摘自各仓 README 的<strong>自述字段</strong>（含 PFE 归档状态与 TOE-SYLVA 的边界声明），
+跨平台根因与治理来自同批工程记录。凡未在本机复算的条目数、定理数，均标注"仓自述、未复核"。
+</footer>
+</div></body></html>

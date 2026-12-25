@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>载具与实时裁决 · vehicle-universal-ir</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+
+<header class="site">
+  <h1>载具中间表示与快慢双车道执行框架</h1>
+  <p class="lede"><code>vehicle-universal-ir</code>：物理裁决层与底盘无关，输入/输出按底盘冻结适配器。
+  已发布到 PyPI（<code>pip install vehicle-ir</code>），并有 GHCR 镜像。</p>
+  <nav class="top">
+    <a href="index.html">首页</a><a href="vehicle-ir.html" aria-current="page">本页</a>
+    <a href="repos.html">仓库索引</a>
+    <a href="https://github.com/YIMENGLAOSHI/vehicle-universal-ir">源码 ↗</a>
+    <a href="https://pypi.org/project/vehicle-ir/">PyPI ↗</a>
+  </nav>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>0.1.0</b><span>PyPI 版本（零运行时依赖）</span></div>
+  <div class="kpi"><b>5</b><span>底盘档案（轮/旋翼/固定翼/潜/摩托）</span></div>
+  <div class="kpi"><b>24</b><span>线格式往返向量（CAN-FD + MAVLink v2）</span></div>
+  <div class="kpi"><b>21</b><span>端到端管道场景（含 7 条负向对照）</span></div>
+  <div class="kpi"><b>113</b><span>单元/回归测试</span></div>
+  <div class="kpi"><b>12</b><span>CI 关卡（本地镜像与 CI 同源）</span></div>
+</div>
+
+<h2>核心主张</h2>
+<pre>传感器快照 ──▶ 确定性物理内核 ──▶ 唯一仲裁出口 ──▶ 线格式编码 ──▶ 底盘执行器
+                   │                    │
+                   │ v²/2a + v·(t_react + 快照时龄)
+                   │                    └── 大模型只走慢车道：advisory_text，payload 必须为空
+                   └── PHYS1：a_max 不得逾越 μ·g（湿地是"钳制"，不是"拒裁"）</pre>
+<p>三条纪律被写进契约与黄金向量，而不是文档承诺：</p>
+<ul>
+  <li><b>ARB1 出处纪律</b>：快车道指令必须引用一条 <code>deterministic_kernel</code> 裁决，否则拒发。</li>
+  <li><b>SLOW1 车道纪律</b>：慢车道（大模型）永不携带执行字段。</li>
+  <li><b>AGE1/AGE2 时龄纪律</b>：过龄快照拒裁；时间戳超前（时钟不同步）同样拒裁——
+      防止负时龄反向"缩小"刹停距离。</li>
+</ul>
+
+<h2>快照时龄必须进物理量（一次自查修掉的缺陷）</h2>
+<p>120 km/h = 33.33 m/s。时龄带来的位置误差就是 <code>v·age</code>：</p>
+<table>
+<thead><tr><th class="num">时延</th><th class="num">距离误差</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="num">0.4 ms</td><td class="num">1.3 cm</td><td>外部口径：某芯片视觉链路（<span class="bad">L5 转述未核实</span>）</td></tr>
+<tr><td class="num">30 ms</td><td class="num">1.00 m</td><td>同上口径的"主流方案"</td></tr>
+<tr><td class="num">150 ms</td><td class="num">5.00 m</td><td><b>本仓默认 age_budget——旧实现把它当零误差放行</b></td></tr>
+</tbody>
+</table>
+<p>修复前：AGE1 只是闸门（超预算拒裁、没超就按新鲜帧算）。修复后：
+<code>reaction = v·(t_react + age)</code>，且回执里带 <code>snapshot_age_ms</code> /
+<code>age_distance_m</code> / <code>reaction_time_used_s</code> 三个字段，让误差构成可审计。
+回归锁 11 项，拆项即挂（去掉 age 项挂 5、去掉 AGE2 守卫挂 1）。</p>
+
+<h2>行业闭环一：铁路重载（<span class="warn">L4 机理 → L3 文献参数</span>）</h2>
+<p>基线：Polach 形式粘着 + 制动波传播延迟；留出集按<strong>整条线路</strong>切分（12 留 4）。</p>
+<table>
+<thead><tr><th>方案</th><th class="num">刹停距离 MAE</th><th class="num">危险侧误差</th></tr></thead>
+<tbody>
+<tr><td>A 不修正</td><td class="num">24.16 m</td><td class="num">32.1%</td></tr>
+<tr><td>B 全局线性因子</td><td class="num">12.59 m</td><td class="num">31.8%</td></tr>
+<tr><td><b>C 分桶蒸馏表</b></td><td class="num"><b>7.45 m</b></td><td class="num"><b>10.7%</b></td></tr>
+<tr><td>D 打乱桶对应（对照）</td><td class="num">10.12 m</td><td class="num">16.6%</td></tr>
+<tr><td>E 修正方向取反（对照）</td><td class="num">24.81 m</td><td class="num">32.1%</td></tr>
+</tbody>
+</table>
+<p>换用《列车牵引计算规程》口径粘着公式与 120 型阀制动波速（272 m/s，两来源交叉）
+重跑<strong>同一套判定</strong>，五道门依然全过：C 的 MAE 7.65 m、危险侧 15.0%
+（A 为 20.68 m / 48.6%）。这说明方法成立，<strong>不说明</strong>已在真实线路上验证。</p>
+<div class="note badline">
+两条对照本身也是一次自我纠错：第一版写的"打乱后增益必须消失"是<strong>无效对照</strong>
+——本场景所有桶残差同号，随便打乱仍在向下修正。现改为两条各管一件事的对照
+（D 管桶对应关系、E 管修正方向），失败原因留在脚本注释里没有删。
+</div>
+
+<h2>行业闭环二：塔吊防摇（<span class="ok">L2 闭式</span>）</h2>
+<p>教科书物理，零训练环：</p>
+<pre>摆周期   T = 2π·√(L/g)
+稳态摆角 θ_ss = arctan(a_t/g)
+ZV 整形  一步加速度 → 两个半幅脉冲，相隔半个摆周期
+残摆     V(δ) = |cos(πδ/2)|，δ = 实际摆频 / 模型摆频</pre>
+<p>同一工况双轨出裁决（L=30 m、a=0.5 m/s²、边界 1.2 m）：</p>
+<table>
+<thead><tr><th>方式</th><th class="num">载荷水平摆幅</th><th class="num">余量</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td>不整形 naive</td><td class="num">1.527 m</td><td class="num">−0.33 m</td><td class="bad">collision_imminent</td></tr>
+<tr><td>ZV 整形（模型准）</td><td class="num">0.000 m</td><td class="num">1.20 m</td><td class="ok">ok</td></tr>
+<tr><td>ZV 整形（模型偏 10%）</td><td class="num">0.239 m</td><td class="num">0.96 m</td><td class="ok">ok</td></tr>
+</tbody>
+</table>
+<p>忽略绳阻尼会让残摆估计偏保守；吊钩群双摆、风扰、结构柔度<strong>此处不建模</strong>，
+上真机前必须补。回归锁 13 项（周期写反挂 1、整形退化挂 4、判级失明挂 1）。</p>
+
+<h2>形式化与可交付</h2>
+<ul>
+  <li><b>Lean 小核</b>：急停双向压制与限速恒 0 定理编译通过；口径如实标
+      <code>AXIOM-DEPENDENT [propext, Classical.choice]</code>，不谎称空公理集。</li>
+  <li><b>打包</b>：纯标准库构建器（<code>tools/make_wheel.py</code>，不依赖 setuptools/wheel），
+      sdist + wheel 离线可装，装后在仓库外跑 21/21 场景；Dockerfile 两阶段可内网构建。</li>
+  <li><b>语义反哺</b>：训练只在离线进行，部署工件是带自哈希的蒸馏修正表，
+      消费侧四条硬钳制——只修参数不碰指令、幅度 ±0.25、PHYS1 不可逾越、哈希篡改拒用。</li>
+</ul>
+
+<h2>边界（明确不声称）</h2>
+<ul>
+  <li>无功能安全论证；<code>sim_only</code> 是强制字段。</li>
+  <li>内核是一维恒定减速模型，不含载荷转移、ABS 动态、气动力与旋翼非定常。</li>
+  <li>仲裁器是软件纪律镜像，车规硬件域（ASIL-D、心跳、防误切）不在本仓。</li>
+  <li>铁路/塔吊参数为文献锚定或设定值，非线路与工地实测。</li>
+</ul>
+
+<footer class="site">
+本页数字逐项核对自仓内工件与 CI：<code>training/artifacts/*.json</code>、
+<code>conformance/roundtrip_vectors.json</code>、<code>kernel/data/live_scenarios.jsonl</code>、
+<code>docs/RELEASE-NOTES.md</code>。分级：<span class="ok">L2 闭式可复算</span>、
+<span class="warn">L3 文献锚定</span>、<span class="warn">L4 机理仿真</span>。
+</footer>
+</div></body></html>

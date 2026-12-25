@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花园研究治理体系 · garden-*</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+
+<header class="site">
+  <h1>千界花园：研究治理体系</h1>
+  <p class="lede">24 条研究线 + 一套公共底座。目标不是"多做几个项目"，而是让每条线的主张
+  都必须经过同一条流水线：<strong>预注册 → 实验 → 零模型对照 → 五态判定 → null 登记 → 元审计</strong>。</p>
+  <nav class="top">
+    <a href="index.html">首页</a><a href="garden.html" aria-current="page">本页</a>
+    <a href="repos.html">仓库索引</a>
+    <a href="https://github.com/YIMENGLAOSHI/garden-index">全花园目录 ↗</a>
+  </nav>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>24</b><span>研究线 / 公共品线（目录自述）</span></div>
+  <div class="kpi"><b>3</b><span>预注册实验——结论全部为阴性</span></div>
+  <div class="kpi"><b>28</b><span>模拟器自检断言（全过）</span></div>
+  <div class="kpi"><b>134</b><span>实时收割的仓库节点数</span></div>
+</div>
+
+<h2>底座：一条命令跑完的六步</h2>
+<table>
+<thead><tr><th>组件</th><th>仓库</th><th>它拦住了什么</th></tr></thead>
+<tbody>
+<tr><td>阶段门与数据纪律</td><td><code>garden-stage-gate</code></td><td>没有预注册就不许看结果；五态判定替代"成功/失败"二值</td></tr>
+<tr><td>流水线串接</td><td><code>garden-pipeline</code></td><td>预注册→实验→零模型→五态→null→元审计 一条命令走完</td></tr>
+<tr><td>负结果登记</td><td><code>garden-null-registry</code></td><td>阴性结果必须公开登记，防止只报正向</td></tr>
+<tr><td>零模型协议</td><td><code>garden-forecast-null</code> / <code>garden-sindy-null</code> / <code>garden-opt-baseline</code></td>
+    <td>预测类、符号回归类、优化/RL 类主张各自的预算对齐对照</td></tr>
+<tr><td>污染与泄露</td><td><code>garden-contamination</code> / <code>garden-leakcheck</code></td>
+    <td>LLM 评测污染、数据泄露检查</td></tr>
+<tr><td>证伪流水线</td><td><code>garden-matfalsify</code> / <code>garden-medfalsify</code> / <code>garden-xai-falsify</code> / <code>garden-imaging-audit</code></td>
+    <td>材料、医学、可解释性、影像 AI 主张的可证伪审计</td></tr>
+<tr><td>引文核对与基率</td><td><code>garden-claimcheck</code> / <code>garden-baserate</code></td>
+    <td>引文-主张完整性、基率平原检查</td></tr>
+<tr><td>自我审计</td><td><code>garden-meta-audit</code> / <code>garden-cases</code></td>
+    <td>审计它的自我审计；把真实犯过的错完整记档（假绿、口径混用、仪器 bug、过度更正、引述失真）</td></tr>
+<tr><td>可行性与运营</td><td><code>garden-feasibility</code> / <code>garden-registry</code> / <code>garden-crosswalk</code></td>
+    <td>24 条线评分矩阵、仓库状态机、跨线映射表</td></tr>
+</tbody>
+</table>
+
+<h2>模拟器：把"线之间怎么互相影响"变成可算的东西</h2>
+<p><code>garden-simulator</code> 把每条线当作节点，用依赖 / 契约 / 冗余 / 失效传播 /
+资源博弈规则推导涌现结论。当前规模：静态快照 <strong>35 节点 / 22 边</strong>；
+实时收割 <strong>134 节点</strong>（快照时间戳记在数据文件里）。</p>
+<p>能力：<code>sim_analyze</code> 环检测（迭代 Tarjan SCC，找出"谁先开工都等不到"的死锁）、
+<code>sim_spill</code> 渗流与解除阻塞（区分"自动突破"与"只是可以开工"）、
+<code>sim_cf</code> 反事实、<code>sim_bet</code> 目标对照（点亮最多项目 vs 离收益节点结构距离最近）。</p>
+<div class="note">
+<strong>它被抓到的两个真问题</strong>（都写进仓内，不粉饰）：
+① 运行脚本硬编码了本机绝对路径，换机即崩——改为仓内默认 + 环境变量覆盖；
+② README 声称"重跑即得同样结论"，实测<strong>不成立</strong>：预算贪心的候选从 set 迭代，
+并列最优时随 <code>PYTHONHASHSEED</code> 漂移，同一份数据两次跑结果不同。
+修复后用 seed 0/1/7/42 各跑一遍，输出 sha 全一致，自检 28 条断言全过。
+</div>
+
+<h2>sim-to-real 保真度：三个预注册实验，登记全为「未通过」</h2>
+<p><code>garden-sim2real</code> 提供 <code>gap_metrics.py</code>（bias / RMSE / nRMSE / max +
+五态判定 vs 预注册阈值）。台账里三条记录 <code>GSR-2026-12-25-01/02/03</code>，
+每条都带预注册提交号，verdict 一律<strong>未通过</strong>——阴性结果照登，这正是这套体系的意义：</p>
+<table>
+<thead><tr><th>实验</th><th>预注册</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>阻塞传导回溯（backtest）</td><td><code>e074b2e</code></td>
+    <td class="bad">判定无效：真值在映射的 30 仓上<strong>零方差</strong>（恒 0），
+        <code>nRMSE</code> 直接返回 null；模型 RMSE 0.4830 无从比较</td></tr>
+<tr><td>结构-归档关系</td><td><code>f5f418c</code></td>
+    <td class="bad">两项检验都跑到底，阴性照登</td></tr>
+<tr><td>阻塞语义三变体</td><td><code>b4a21c1</code></td>
+    <td class="bad">V1 any / V2 all / V3 majority 的 nRMSE = 0.707 / 0.658 / 0.683，
+        对零模型比值 1.37 / 1.27 / 1.32（阈值 ≤0.85），<strong>无一优于随机</strong>
+        （流行率零模型 RMSE 0.5164 反而更低）</td></tr>
+</tbody>
+</table>
+<p>第一个实验暴露的"恒 0/恒 1 弱标签"问题，已被写回选型文档的预注册要求，
+并且给 <code>gap_metrics</code> 加了零方差守卫：<code>span = 0</code> 一律标"无效"，
+不再允许输出一个看起来正常的数字。</p>
+<p class="src">口径：<span class="warn">L4</span>——模拟器与夹具产出，用于验证方法与判定流程，不代表现实世界已验证。</p>
+
+<h2>控制面与产品化</h2>
+<div class="grid">
+  <div class="card"><h3>bloombloomgarden</h3><p class="tag">Next.js 无界面研究工程控制系统</p>
+  <p>账号内 121 个 GHCR 容器包之一；提供研究线的任务编排与登记界面。</p></div>
+  <div class="card"><h3>product-forge</h3><p class="tag">monorepo</p>
+  <p>把 AI 产物变成可验证、可交付产品的通用平台（core 能力 + vertical 定制）。</p></div>
+  <div class="card"><h3>garden-widgets / ecosystem</h3><p class="tag">可审计静态证据快照</p>
+  <p>离线优先的证据快照组件与可靠性/世界状态底座。</p></div>
+</div>
+
+<footer class="site">
+本页数字来源：<code>garden-simulator</code>（<code>data/graph.json</code> 35/22、
+<code>data/graph_live.json</code> 134 节点、自检 28 断言 PASS）、
+<code>garden-sim2real</code>（三实验 null 登记）、<code>garden-index</code>（24 条线）。
+所有仓库均公开，CI 可查。
+</footer>
+</div></body></html>
