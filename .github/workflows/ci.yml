@@ -1,0 +1,58 @@
+name: ci
+
+# 站点仓的主 CI。pages 工作流负责发布，但它在状态枚举里属于"发布类"，
+# 不能被当作代码健康度判据，所以这里单独给一套：
+#   1. 语法：build_site.py / fetch_repos.py 的 compileall
+#   2. 可复现：重跑 build_site.py，site/ 必须零 diff（页面数字不得漂移）
+#   3. 结构：README 与 9 个站点页齐备
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sanity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 语法检查（compileall）
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(git ls-files '*.py')
+          if [ ${#files[@]} -eq 0 ]; then echo "本仓无 Python 文件"; exit 0; fi
+          echo "检查 ${#files[@]} 个文件"
+          python -m compileall -q "${files[@]}"
+
+      - name: 重建站点并比对（site/ 必须零 diff）
+        run: |
+          set -euo pipefail
+          python build_site.py
+          if ! git diff --exit-code -- site/; then
+            echo "::error::重跑 build_site.py 后 site/ 有变化——页面产物与 data/repos.json 不同步"
+            exit 1
+          fi
+          echo "site/ 与 data/repos.json 一致"
+
+      - name: 结构检查（README 与站点页齐备）
+        run: |
+          set -euo pipefail
+          test -f README.md || { echo "缺少 README.md"; exit 1; }
+          miss=0
+          for f in index repos garden sylva bioir vehicle-ir music audit; do
+            if [ ! -f "site/$f.html" ]; then echo "缺少 site/$f.html"; miss=1; fi
+          done
+          [ "$miss" -eq 0 ] || exit 1
+          echo "9 个站点页齐备"
