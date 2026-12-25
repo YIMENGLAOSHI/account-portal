@@ -1,8 +1,18 @@
 {
  "owner": "YIMENGLAOSHI",
- "retrieved_at": "2026-12-25T13:40:45Z",
- "count": 135,
+ "retrieved_at": "2026-12-25T14:19:56Z",
+ "count": 136,
  "repos": [
+  {
+   "name": "account-portal",
+   "desc": "账号项目矩阵站点：六个工程集群的公开入口，逐页标注证据强度分级（L1-L5）",
+   "size_kb": 0,
+   "language": "HTML",
+   "pushed_at": "2026-12-25",
+   "visibility": "public",
+   "archived": false,
+   "url": "https://github.com/YIMENGLAOSHI/account-portal"
+  },
   {
    "name": "ai-capsule",
    "desc": "AI 产物复现胶囊：把生成配方、事实源、判据锚点与产物哈希封成可验证、可重放的交付件",
@@ -248,7 +258,7 @@
    "desc": "FLORA · Language-Prior Guided Biomolecular Sampling (LPG-BS) — 语言先验→可微势能→可审计采样；TOE-SYLVA 的形式化脊柱与千界花园的生化新枝。",
    "size_kb": 254,
    "language": "Python",
-   "pushed_at": "2026-12-14",
+   "pushed_at": "2026-12-25",
    "visibility": "public",
    "archived": true,
    "url": "https://github.com/YIMENGLAOSHI/FLORA"
@@ -418,7 +428,7 @@
    "desc": "Auditable offline-first reliability, world-state, evaluation and research-evidence adapters for BloomBloomGarden",
    "size_kb": 139947,
    "language": "Python",
-   "pushed_at": "2026-12-14",
+   "pushed_at": "2026-12-25",
    "visibility": "public",
    "archived": true,
    "url": "https://github.com/YIMENGLAOSHI/garden-ecosystem"
@@ -448,7 +458,7 @@
    "desc": "已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12-11）",
    "size_kb": 11,
    "language": "",
-   "pushed_at": "2026-12-19",
+   "pushed_at": "2026-12-25",
    "visibility": "public",
    "archived": true,
    "url": "https://github.com/YIMENGLAOSHI/garden-evidence-chain"
@@ -658,7 +668,7 @@
    "desc": "已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12-11）",
    "size_kb": 14,
    "language": "",
-   "pushed_at": "2026-12-19",
+   "pushed_at": "2026-12-25",
    "visibility": "public",
    "archived": true,
    "url": "https://github.com/YIMENGLAOSHI/garden-self-audit"
@@ -738,7 +748,7 @@
    "desc": "Auditable research widgets, static evidence snapshots, and the headless BloomBloomGarden adapter.",
    "size_kb": 1753,
    "language": "HTML",
-   "pushed_at": "2026-12-14",
+   "pushed_at": "2026-12-25",
    "visibility": "public",
    "archived": true,
    "url": "https://github.com/YIMENGLAOSHI/garden-widgets"
@@ -878,7 +888,7 @@
    "desc": "生态L2真数据金标准节点：NIST Chwirut2 留出协议的独立stdlib复现（双通道+负对照+拟前冻结）",
    "size_kb": 20,
    "language": "Python",
-   "pushed_at": "2026-12-19",
+   "pushed_at": "2026-12-25",
    "visibility": "public",
    "archived": true,
    "url": "https://github.com/YIMENGLAOSHI/node-chwirut-holdout"
@@ -888,7 +898,7 @@
    "desc": "SID v2 生态首个 L2 工程域金标准节点：结构疲劳寿命 surrogate 的可复算验证（拟合/留出复算/负对照/过拟合探针，stdlib，测试通过）。MIT。缺真实S-N数据，当前判 Indicator。",
    "size_kb": 12,
    "language": "Python",
-   "pushed_at": "2026-12-14",
+   "pushed_at": "2026-12-25",
    "visibility": "public",
    "archived": true,
    "url": "https://github.com/YIMENGLAOSHI/node-fatigue-surrogate"
@@ -1218,7 +1228,7 @@
    "desc": "TOE-SYLVA 拆分：CNF/质空论思辨理论 corpus（量子引力/GUT/SUSY/暗部门 + CNF 跨域应用）。启发层，非已证。",
    "size_kb": 2,
    "language": "",
-   "pushed_at": "2026-12-14",
+   "pushed_at": "2026-12-25",
    "visibility": "public",
    "archived": true,
    "url": "https://github.com/YIMENGLAOSHI/sylva-cnf-theory"
@@ -1248,7 +1258,7 @@
    "desc": "TOE-SYLVA 拆分：论文/投稿/审计 corpus + papers<->Lean 血缘登记。",
    "size_kb": 2,
    "language": "",
-   "pushed_at": "2026-12-14",
+   "pushed_at": "2026-12-25",
    "visibility": "public",
    "archived": true,
    "url": "https://github.com/YIMENGLAOSHI/sylva-papers"
@@ -1258,7 +1268,7 @@
    "desc": "TOE-SYLVA 拆分：28.8 万 SYLVA_Proven* 批量平凡定理语料 + 生成器源码，作反向蒸馏/压力测试基准。",
    "size_kb": 149606,
    "language": "Lean",
-   "pushed_at": "2026-12-14",
+   "pushed_at": "2026-12-25",
    "visibility": "public",
    "archived": true,
    "url": "https://github.com/YIMENGLAOSHI/sylva-proven-corpus"
@@ -1308,7 +1318,7 @@
    "desc": "TOE-SYLVA 拆分：真实证明率仪表盘 / 血缘校验 / 诚实审计 / 数值验证工具集（零依赖）。",
    "size_kb": 81,
    "language": "Python",
-   "pushed_at": "2026-12-14",
+   "pushed_at": "2026-12-25",
    "visibility": "public",
    "archived": true,
    "url": "https://github.com/YIMENGLAOSHI/toe-verification"
@@ -1334,24 +1344,24 @@
    "url": "https://github.com/YIMENGLAOSHI/vehicle-universal-ir"
   },
   {
-   "name": "yimeng2026",
+   "name": "YIMENGLAOSHI",
    "desc": "一梦的研究门户：TOE-SYLVA → PFE 理论线，BloomBloomGarden 工程线与卫星仓索引、在线入口与当前阶段",
    "size_kb": 1147,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
    "archived": false,
-   "url": "https://github.com/YIMENGLAOSHI/yimeng2026"
+   "url": "https://github.com/YIMENGLAOSHI/YIMENGLAOSHI"
   },
   {
-   "name": "yimeng2026.github.io",
+   "name": "YIMENGLAOSHI.github.io",
    "desc": "Redirect to urban-rural-cluster-sim",
    "size_kb": 9,
    "language": "HTML",
    "pushed_at": "2026-12-25",
    "visibility": "public",
    "archived": false,
-   "url": "https://github.com/YIMENGLAOSHI/yimeng2026.github.io"
+   "url": "https://github.com/YIMENGLAOSHI/YIMENGLAOSHI.github.io"
   }
  ]
 }
