@@ -254,6 +254,39 @@ ZV 整形  一步加速度 → 两个半幅脉冲，相隔半个摆周期
       "可安装"已验证，"已发布"没有，两者不混为一谈。</li>
 </ul>
 
+<h2>本轮：可安装包 + 真实记录通路，以及我自己造成的两个坑</h2>
+<ul>
+  <li><b>更正上一轮的判断</b>：我说"解公开行驶记录需要装 openpilot 整套构建链"——<b>错了</b>。
+      cereal 仓库<b>不含任何 schema</b>（47 个文件全是 msgq 与构建脚本），而
+      <b>opendbc 自带 <code>rlog.capnp</code> 与配套 <code>logreader.py</code></b>（注释原话
+      "Minimal schema for parsing rlog CAN messages"）。整条通路只需三个纯 pip 包。</li>
+  <li><b>我凭空加了个不存在的格式假设</b>：先按"4 字节长度前缀 + 报文"自己写分帧，CI 报
+      <code>分帧只有 0 条</code>；hexdump 看头几条像是对的（71、740、177 B），继续走就飞。
+      于是停止猜布局、改读官方 <code>logreader.py</code>：正确做法是
+      <code>Event.read_multiple_bytes(dat)</code>，<b>交给 capnp 自己走边界</b>。
+      已删除我那段分帧代码，并把 README 里"分帧已实测通过"改成只声称验证过的部分。</li>
+  <li><b>本机与 CI 是两个不同根因，不能混着写</b>：本机 <code>pycapnp</code> 连
+      <b>不含任何外部导入的极简 schema</b> 都会让进程 abort（0xC0000409），换 2.3.0/2.2.1 一样；
+      而 Linux 上的失败是 <code>car.capnp</code> 里
+      <code>import "/include/c++.capnp"</code> 需要 <code>-I</code> 搜索根，
+      我第一版探测没传 <code>imports</code> 才报 <code>Import failed</code>——
+      一度让我误判成"我之前诊断错了"，做了 A/B 才分清。</li>
+  <li><b>最危险的一个坑是我自己造成的</b>：用锚点插入打补丁时，<code>rlog.py</code> 里
+      <code>read_events / probe_capnp / load_schema</code> <b>各出现两份定义</b>，
+      后定义的旧版<b>静默覆盖</b>前一份——症状是 CI 拿到 <code>/tmp/opendbc/car.capnp</code>
+      这种错路径却看不出为什么。已去重（AST 检出并删除 54 行），并新增
+      <b>卫生门测试</b>：顶层重复定义、恒真断言（<code>assert ... or True</code>）、
+      <code>_open</code> 双包 Request 一律报错。恒真断言那条我自己也写过一次。</li>
+  <li><b>可安装已端到端验证</b>：<code>pyproject.toml</code>（<b>版本单源</b>
+      <code>dynamic=["version"]</code>）、<code>drive-gate</code> 命令行七个子命令、
+      <b>车辆档案随包发布</b>；wheel 装进干净 venv 后<b>在仓库外</b>跑通
+      <code>profiles / check / segments</code>；CI 的 <code>install</code> job 把这两点写成硬断言。</li>
+  <li><b>还没做到的也说清</b>：PyPI 名字 <code>drive-gate</code> 实查空闲，发布工作流备好
+      OIDC 与 token 双通路并支持干跑，但<b>可信发布方需要人在 pypi.org 侧登记一次</b>，
+      本机也无 PyPI 凭据——所以<b>现在能 <code>pip install git+…</code>，还不能
+      <code>pip install drive-gate</code></b>。这两句话不能混。</li>
+</ul>
+
 <h2>边界（明确不声称）</h2>
 <ul>
   <li>无功能安全论证；<code>sim_only</code> 是强制字段。</li>
