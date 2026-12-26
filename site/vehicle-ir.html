@@ -18,12 +18,12 @@
 </header>
 
 <div class="kpis">
-  <div class="kpi"><b>0.1.0</b><span>PyPI 版本（零运行时依赖）</span></div>
+  <div class="kpi"><b>0.3.0</b><span>PyPI 版本（零运行时依赖）</span></div>
   <div class="kpi"><b>5</b><span>底盘档案（轮/旋翼/固定翼/潜/摩托）</span></div>
   <div class="kpi"><b>24</b><span>线格式往返向量（CAN-FD + MAVLink v2）</span></div>
-  <div class="kpi"><b>21</b><span>端到端管道场景（含 7 条负向对照）</span></div>
-  <div class="kpi"><b>113</b><span>单元/回归测试</span></div>
-  <div class="kpi"><b>12</b><span>CI 关卡（本地镜像与 CI 同源）</span></div>
+  <div class="kpi"><b>23</b><span>端到端管道自检（22 场景含 7 负向 + 1 复算）</span></div>
+  <div class="kpi"><b>153</b><span>单元/回归测试</span></div>
+  <div class="kpi"><b>22</b><span>CI 关卡（本地镜像与 CI 同源）</span></div>
 </div>
 
 <h2>核心主张</h2>
@@ -54,6 +54,31 @@
 <code>reaction = v·(t_react + age)</code>，且回执里带 <code>snapshot_age_ms</code> /
 <code>age_distance_m</code> / <code>reaction_time_used_s</code> 三个字段，让误差构成可审计。
 回归锁 11 项，拆项即挂（去掉 age 项挂 5、去掉 AGE2 守卫挂 1）。</p>
+
+<h2>μ 不确定度：用实测比较两种修法，选便宜的那个</h2>
+<p>回放暴露的问题不是"模型不够细"，而是<strong>输入被高估</strong>：
+<code>a ≤ μ·g</code> 这条物理钳制用的正是同一个偏乐观的 μ，所以它防不住偏乐观。
+两条候选修法都在同一批留出行上测过（plant = 3-DOF 单轨动力学）：</p>
+<table>
+<thead><tr><th>方案</th><th class="num">MAE</th><th class="num">危险侧（低估 &gt;5%）</th><th class="num">过保守</th></tr></thead>
+<tbody>
+<tr><td>直接用观测 μ</td><td class="num">15.05 m</td><td class="num">65.2%</td><td class="num">0.2%</td></tr>
+<tr><td>仅修正表（旧形态）</td><td class="num">9.38 m</td><td class="num">58.7%</td><td class="num">0.2%</td></tr>
+<tr><td>μ 下分位 k=1 / 2 / <b>3</b></td><td class="num">6.89 / 7.47 / 12.85 m</td>
+    <td class="num">43.5% / 22.8% / <b>10.2%</b></td><td class="num">0.5% / 2.3% / <b>10.8%</b></td></tr>
+<tr><td>输出端平折扣 ×0.8 / ×0.7</td><td class="num">8.88 / 15.33 m</td>
+    <td class="num">12.2% / 0.0%</td><td class="num">27.7% / 35.0%</td></tr>
+</tbody>
+</table>
+<p><strong>结论：把危险侧压到同一水平（约 11%），下分位只付 10.8% 的误急停，
+平折扣要付 27.7%——差 2.6 倍。</strong>因此采纳 <code>μ_eff = μ_obs − k·σ</code>，
+否掉输出端打折。σ 不是拍的：由修正表残差按（表面条件 × 速度桶）标定（11 桶，
+0.015–0.060），且<strong>只用标定线估计、留出线不参与</strong>。</p>
+<div class="note badline">
+没解决的部分写在这里：k=3 后危险侧仍有 <b>10.2%</b>。下分位治<strong>散布</strong>，
+不治<strong>偏置</strong>；剩余要靠真实 μ 标定与修正表迭代。继续加大 k 只会推高误急停。
+plant 仍是 3-DOF 仿真，"真值"不是路测值。
+</div>
 
 <h2>行业闭环一：铁路重载（<span class="warn">L4 机理 → L3 文献参数</span>）</h2>
 <p>基线：Polach 形式粘着 + 制动波传播延迟；留出集按<strong>整条线路</strong>切分（12 留 4）。</p>
@@ -94,12 +119,31 @@ ZV 整形  一步加速度 → 两个半幅脉冲，相隔半个摆周期
 <p>忽略绳阻尼会让残摆估计偏保守；吊钩群双摆、风扰、结构柔度<strong>此处不建模</strong>，
 上真机前必须补。回归锁 13 项（周期写反挂 1、整形退化挂 4、判级失明挂 1）。</p>
 
+<h2>评审别人提交时也在抓真 bug（PR #1）</h2>
+<p>外部审阅提交进来的 3-DOF 动力学与观测数据契约，评审查出两处并修在合并之前：</p>
+<ul>
+  <li><b>摩擦圆没真正生效</b>：实现只钳横向、纵向需求原样透传，
+      于是 <code>demanded |Fx| = 12000 N</code> 超过 <code>μ·Fz ≈ 9506 N</code> 时
+      合力越圆且<strong>无任何标记</strong>，利用率可 &gt;1。改为两步钳制并输出
+      <code>fx_saturated_*</code> 留痕。</li>
+  <li><b>协方差诚实性漏查</b>：schema 里 <code>uncertainty</code> 必填，门禁却不看，
+      于是"known + 零协方差"（等于声称完全精确）可以直通。补 OBS1..OBS8 标签，
+      未知/空/零/负协方差一律拒。</li>
+</ul>
+<p class="src">这条记录的意义：拒绝合并"看起来齐"的贡献，比多合并一个功能更重要。</p>
+
 <h2>形式化与可交付</h2>
 <ul>
   <li><b>Lean 小核</b>：急停双向压制与限速恒 0 定理编译通过；口径如实标
       <code>AXIOM-DEPENDENT [propext, Classical.choice]</code>，不谎称空公理集。</li>
   <li><b>打包</b>：纯标准库构建器（<code>tools/make_wheel.py</code>，不依赖 setuptools/wheel），
-      sdist + wheel 离线可装，装后在仓库外跑 21/21 场景；Dockerfile 两阶段可内网构建。</li>
+      sdist + wheel 离线可装，装后在仓库外跑 23/23 项自检；Dockerfile 两阶段可内网构建。</li>
+  <li><b>三端一致</b>：PyPI / GitHub Release / GHCR 的版本号与 commit 由
+      <code>tools/version_consistency.py</code> 核对（含 <code>--remote</code> 实查）；
+      Release 产物从 tag 提交用 worktree 构建，不从当前分支顺手打包；
+      旧版 Release 不删，正文写明它为何被取代。</li>
+  <li><b>版本单源</b>：版本号只写在 <code>kernel/__init__.py</code>，
+      构建脚本与 <code>pyproject.toml</code> 由门核对（此前 4 处各写一份，必漏）。</li>
   <li><b>语义反哺</b>：训练只在离线进行，部署工件是带自哈希的蒸馏修正表，
       消费侧四条硬钳制——只修参数不碰指令、幅度 ±0.25、PHYS1 不可逾越、哈希篡改拒用。</li>
 </ul>
