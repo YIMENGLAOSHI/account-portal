@@ -22,7 +22,7 @@
   <div class="kpi"><b>15/15</b><span>heng SMT 全域核自检</span></div>
   <div class="kpi"><b>14/14</b><span>heng 盲登记链自检</span></div>
   <div class="kpi"><b>20000</b><span>P-02 盲预测复核样本量</span></div>
-  <div class="kpi"><b>4+1</b><span>盲预言：4 条 supported，1 条 NOT_ADJUDICABLE（缺定义，不硬判）</span></div>
+  <div class="kpi"><b>5+1</b><span>盲预言：5 条 supported，1 条 NOT_ADJUDICABLE（其中 P-06 判据过但实质主张被否）</span></div>
   <div class="kpi"><b>0</b><span>证据工件 U+FFFD（修复并全量重生成后）</span></div>
   <div class="kpi"><b>121</b><span>账号 GHCR 公开容器包</span></div>
 </div>
@@ -155,6 +155,30 @@ n 从 24 到 32 增 33%，k* 远慢于线性——同样不支持"f* 是常数"�
 两个方向都会改变声称执照，否则那句判断毫无约束力。
 盲预言现状：<span class="ok">4 supported</span>（P-01/02/04/05）+
 <span class="warn">1 NOT_ADJUDICABLE</span>（P-03，缺定义，保持未裁决）。</p>
+
+<h3>P-06：判据通过，但我在同一件里登记"这条预言的实质主张其实是错的"</h3>
+<p>C-13 把 n 扩到 40（10 格全部纳入）做 OLS <code>log k* ~ log n</code>：
+<code>β = 1.4285</code>、<code>R² = 0.5779</code>，封存门槛
+<code>β ≥ 0.70</code> 且 <code>R² ≥ 0.50</code> 双双达标 → 按规则
+<span class="ok">supported</span>。</p>
+<p>问题出在<strong>我自己把判据写成了单边下界</strong>。比例律对应
+<code>β ≈ 1</code>，而实测 <code>β = 1.43 &gt; 1</code> 意味着 k* 随 n
+<strong>超线性</strong>增长、<code>f* = k*/n</code> 随 n <strong>上升</strong>
+（旧 n 均值 0.1848 → n=36/40 均值 0.2167）——
+与陈述正文"存在比例律、f* 规模无关"<strong>方向相反</strong>。</p>
+<div class="note badline">
+<strong>数值判据通过 ≠ 声称成立。</strong>若这里只报 supported，
+就是把一个解释性主张的失败包装成成功。处置：
+verdict 按封存规则保持（封存对象是那条规则，不因结果改判），
+同时在裁决件里登记 <code>rule_defect</code>（severity: high）与
+<code>substantive_reading</code>——<b>不存在比例律</b>；
+实质主张另立<strong>两侧</strong>判据的 P-2026-12-26-07 重测。
+</div>
+<p class="src">保留也一并写：k* 只有 3–10 的窄整数域，β=1.43
+<strong>不能当精确指数读</strong>，只能读成"明显大于 1 的趋势"；R²=0.578 刚过门槛，
+10 个点只覆盖 5 个不同 n；仍只有 d=0.25。
+至此四条盲预言的净结论是：<strong>f*(K) 作为物性常数的表述被三组独立实验削弱</strong>
+（C-12 极差超阈值、C-13 β&gt;1、旧 n 极差 0.25）。</p>
 
 <h2>物理可制造性：无头切片实测</h2>
 <p>形式化之外还要防"仿真绿、实物造不出"。用 OrcaSlicer 命令行做真切片，逐段核产物：</p>
