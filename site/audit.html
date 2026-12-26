@@ -22,7 +22,7 @@
   <div class="kpi"><b>15/15</b><span>heng SMT 全域核自检</span></div>
   <div class="kpi"><b>14/14</b><span>heng 盲登记链自检</span></div>
   <div class="kpi"><b>20000</b><span>P-02 盲预测复核样本量</span></div>
-  <div class="kpi"><b>5+1</b><span>盲预言：5 条 supported，1 条 NOT_ADJUDICABLE（其中 P-06 判据过但实质主张被否）</span></div>
+  <div class="kpi"><b>5+1+1</b><span>盲预言：5 supported / 1 refuted（P-07）/ 1 不可裁决（P-06 判据过但实质被否）</span></div>
   <div class="kpi"><b>0</b><span>证据工件 U+FFFD（修复并全量重生成后）</span></div>
   <div class="kpi"><b>121</b><span>账号 GHCR 公开容器包</span></div>
 </div>
@@ -179,6 +179,42 @@ verdict 按封存规则保持（封存对象是那条规则，不因结果改判
 10 个点只覆盖 5 个不同 n；仍只有 d=0.25。
 至此四条盲预言的净结论是：<strong>f*(K) 作为物性常数的表述被三组独立实验削弱</strong>
 （C-12 极差超阈值、C-13 β&gt;1、旧 n 极差 0.25）。</p>
+
+<h3>P-07：两侧判据 → 链上第一条<strong>否证</strong>，并且把我自己的解读也撤回了一半</h3>
+<p>C-13 暴露的判据缺陷（<code>β≥0.70</code> 没有上界，于是 β=1.43 这种
+<em>反</em>比例律的结果也算"达标"）在这轮修成两侧带：
+<code>0.70 ≤ β ≤ 1.30</code> 且 <code>R² ≥ 0.50</code>，样本扩到 n=24…48 共 14 格。</p>
+<pre>实测 β = 1.5468（带外）、R² = 0.7679  ⇒  not_supported（链上记为 refuted）</pre>
+<p>预言方向是刻意站在我自己 C-13 结论的对立面写的（赌比例律成立）。扩样后仍未出现，
+方向上强化了前两轮。但真正重要的发现在敏感性分析里——</p>
+<table>
+<thead><tr><th>口径 / 设定</th><th class="num">β</th><th class="num">R²</th></tr></thead>
+<tbody>
+<tr><td>封存 <code>max</code>（最大合格 k）</td><td class="num">1.547</td><td class="num">0.768</td></tr>
+<tr><td><code>prefix</code>（1..k 全合格的最大 k）</td><td class="num">1.072</td><td class="num">0.329</td></tr>
+<tr><td>prefix + 固定 k≤8</td><td class="num">0.322</td><td class="num">0.061</td></tr>
+<tr><td>prefix + 固定 k≤12</td><td class="num">0.851</td><td class="num">0.278</td></tr>
+</tbody>
+</table>
+<div class="note badline">
+<strong>β 在 0.32–1.55 之间摆动，取决于估计量和网格设定 —— 本设计无法辨识标度指数。</strong>
+所以这轮不只否证了比例律，也<strong>撤回我自己上一轮的两句话</strong>：
+「β=1.43 ⇒ 不存在比例律」依赖 max 口径；「f* 随 n 上升」换成 prefix 后 β≈1.07、
+固定网格后只有 0.3。稳健的陈述只剩一条：
+<b>f* 依赖 (n, 密度, 不变量, 网格设定)，不存在可唯一引用的 f*(K)</b>。<br>
+max 口径为什么会虚高：合格 k 序列<strong>非单调</strong>——n=48/TRANS 合格 k=1..7 与 12，
+中间 8..11 失败；取 max 就把"噪声又过了一次"当成临界点。
+这与 C-11 那个"跨组合取 max"是<strong>同一类乐观偏差</strong>：
+max 型估计量在这份数据上一贯偏乐观。
+</div>
+<p class="src">reveal 时又撞出一个措辞陷阱：链上词表只收
+<code>supported|refuted|inconclusive</code>，我写的 <code>not_supported</code> 被直接拒。
+已显式映射 <code>not_supported → refuted</code> 并写进裁决件——
+<strong>不能因为词不同就把"不成立"登记成"成立"</strong>。
+链上由此出现第一条 <code>REFUTED_BLIND</code>；一套从不产生否证的盲测系统本身才可疑。
+本轮另有三处 reveal 前自查出的实现错误（样本误纳 16 格、逐格表 zip 错行产出
+<code>max=11/prefix=15</code> 这种不可能值、<code>ks_tested</code> 缺失致敏感性只吃 10 格），
+全部在裁决之前修正并记录。</p>
 
 <h2>物理可制造性：无头切片实测</h2>
 <p>形式化之外还要防"仿真绿、实物造不出"。用 OrcaSlicer 命令行做真切片，逐段核产物：</p>
