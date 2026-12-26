@@ -57,14 +57,25 @@
 ① 运行脚本硬编码了本机绝对路径，换机即崩——改为仓内默认 + 环境变量覆盖；
 ② README 声称"重跑即得同样结论"，实测<strong>不成立</strong>：预算贪心的候选从 set 迭代，
 并列最优时随 <code>PYTHONHASHSEED</code> 漂移，同一份数据两次跑结果不同。
-修复后用 seed 0/1/7/42 各跑一遍，输出 sha 全一致，自检 50 条断言全过；
+修复后用 seed 0/1/7/42 各跑一遍，输出 sha 全一致，自检 60 条断言全过；
 ③ <strong>账号新鲜度报的 <code>stale: 0</code> 是假的</strong>——第一版只按 <code>ci:</code> 前缀
 过滤批量提交，仍得到 0；真因是账号还做过多轮<strong>非 ci: 前缀</strong>的全账号铺量
 （<code>docs(license):</code> 覆盖 95 仓、<code>docs(readme):</code> 覆盖 84 仓）。
 改成数据驱动的铺量识别后，<strong>同一份提交缓存、只换判据</strong>：
 <span class="bad">旧口径 open 122 / stale 0</span> → <span class="ok">新口径 open 64 / stale 58</span>；
 分布还是双峰（≤2 天 60 仓、2–10 天仅 8 仓、&gt;10 天 54 仓）。
-也就是说账号约一半是建号后只被铺量刷过的<strong>休眠脚手架</strong>，不是"全部活跃"。
+</div>
+<div class="note badline">
+<strong>但"账号约一半是休眠脚手架"这句是我自己加过头的，已按回。</strong>
+逐仓核过（<code>engine/triage_dormant.py</code>）：58 个休眠仓里
+<strong>窗口内真实提交为 0 的有 0 个</strong>、无语言标记的 0 个、真正孤立（边 ≤2）只有 3 个
+（其中一个是个人主页仓）。<strong>处置结论：保留并标注 57、待人工看一眼 1、归档 0。</strong>
+休眠是真的，"空壳"不是。<br>
+反向证据同样不能吹：共引用图在双向导航下 92.5% 互通，仓内分析自己就写着
+"该数字不能用来论证依赖强度"——同一条证据链不能只在方便时才讲。<br>
+也<strong>不做批量 README 标注</strong>：刚证明账号级铺量提交会污染活动信号，
+再推 58 个状态头提交等于亲手制造下一个假信号。标注只写进单文件台账
+<code>ledger/dormant_triage.csv</code>。自检 60 断言。
 </div>
 <p class="src">对照为什么必须离线：两次联网抓取之间账号本身又在提交，
 分不清差异来自判据改动还是真实活动。因此收割时会落盘 <code>commits_live.json</code>，
