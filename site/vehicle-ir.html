@@ -22,7 +22,7 @@
   <div class="kpi"><b>5</b><span>底盘档案（轮/旋翼/固定翼/潜/摩托）</span></div>
   <div class="kpi"><b>24</b><span>线格式往返向量（CAN-FD + MAVLink v2）</span></div>
   <div class="kpi"><b>23</b><span>端到端管道自检（22 场景含 7 负向 + 1 复算）</span></div>
-  <div class="kpi"><b>153</b><span>单元/回归测试</span></div>
+  <div class="kpi"><b>166</b><span>单元/回归测试</span></div>
   <div class="kpi"><b>22</b><span>CI 关卡（本地镜像与 CI 同源）</span></div>
 </div>
 
@@ -54,6 +54,20 @@
 <code>reaction = v·(t_react + age)</code>，且回执里带 <code>snapshot_age_ms</code> /
 <code>age_distance_m</code> / <code>reaction_time_used_s</code> 三个字段，让误差构成可审计。
 回归锁 11 项，拆项即挂（去掉 age 项挂 5、去掉 AGE2 守卫挂 1）。</p>
+
+<h2>执行器反馈闭环（<span class="warn">规则已实现，真实 CAN 回读未接</span>）</h2>
+<p>裁决发出去之后，"已下发"不等于"已执行"。<code>kernel/feedback.py</code> 用六条可断言规则
+把这条假设变成检查：FB1 反馈超时、FB2 缺失或执行器自报故障、FB3 响应不一致、
+FB4 要求的执行量没有回读、FB5 饱和、FB6 执行器故障；升级动作分三态
+<code>hold / redecide / escalate</code>。</p>
+<div class="note badline">
+这一项同时是一次<strong>循环论证的纠正</strong>：第一版用内核自己的
+<code>μ_eff</code> 上限去判执行器是否饱和，而指令要求本来就来自 μ_eff——数学上永不触发。
+现改为<strong>只认反馈侧证据</strong>（ECU 自报已到极限，或回报上限低于内核估值），
+并有测试断言"无证据时只能判重裁决，不得冒充已饱和"。
+</div>
+<p class="src">未声称的部分：真实 CAN 反馈链路尚未接入，因此 E07（执行器退化实验）
+阈值不得被引用为整车结论；<span class="warn">L4 规则实现 + 回归锁 13 项</span>。</p>
 
 <h2>μ 不确定度：用实测比较两种修法，选便宜的那个</h2>
 <p>回放暴露的问题不是"模型不够细"，而是<strong>输入被高估</strong>：
@@ -154,6 +168,7 @@ ZV 整形  一步加速度 → 两个半幅脉冲，相隔半个摆周期
   <li>内核是一维恒定减速模型，不含载荷转移、ABS 动态、气动力与旋翼非定常。</li>
   <li>仲裁器是软件纪律镜像，车规硬件域（ASIL-D、心跳、防误切）不在本仓。</li>
   <li>铁路/塔吊参数为文献锚定或设定值，非线路与工地实测。</li>
+  <li>反馈闭环只有规则与回归锁，没有真实执行器回读；回放"真值"来自 3-DOF 仿真而非路测。</li>
 </ul>
 
 <footer class="site">

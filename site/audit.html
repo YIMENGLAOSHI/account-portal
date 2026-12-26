@@ -90,11 +90,37 @@ seal anchor = github:YIMENGLAOSHI/heng:1f9ddb80…:ledger/blind.jsonl  verified=
 </ul>
 <p>状态字段直接写成 <code>CORRECTED → RE-VERIFIED</code>——先前的过度声称被自己按回去重测。</p>
 
+<h2>证据面缺口的两种正确收尾：补数据 / 补排期</h2>
+<div class="grid">
+  <div class="card"><h3>cave-slam-bench：补齐指标，结果发现自己的基线偏乐观</h3>
+  <p class="tag">L1 实测（合成隧道，可复算）</p>
+  <p>原先四项指标标 <code>MISSING</code>。补上 <code>tools/slam_metrics.py</code> 后实测：
+  RPE(1 m) <strong>0.3951 m / 0.1949°</strong>、配准吸引域成功率 <strong>0.70</strong>（28/40）、
+  单跑 <strong>70.3 s</strong>、堆峰值 <strong>1234.3 KiB</strong>、满配失败率 <strong>1/6</strong>。</p>
+  <p>复算与已发布基线逐项相同（ATE 3.901 m、3.98 m/100m、完整率 0.73），
+  但<strong>默认种子 3.98 恰是 6 个种子里最好的一个</strong>（其余
+  5.12 / 6.20 / 6.39 / 16.53 / 17.89 / 34.89）。基线偏乐观这件事写进了登记表。</p>
+  <p class="src">另踩一坑并记录：缩短轨迹测失败率无效——<code>ate_m_per_100m</code> 按 100 m
+  归一化，<code>n_scans=12</code> 时同一 seed 从 3.98 变 29.7，测的是归一化不是鲁棒性。</p></div>
+  <div class="card"><h3>minilidar-supply-audit：QUALIFIED=0 之后必须有排期</h3>
+  <p class="tag">L5 未核实（费用周期为估算）</p>
+  <p>公开域证据审计结论：三款微型 LiDAR <strong>全部 INSUFFICIENT_EVIDENCE</strong>，
+  48 行台账里 31 行 <code>UNKNOWN</code>、17 行只是厂商声称（E2），<strong>没有一行 E1</strong>。</p>
+  <p>本轮把它变成动作表：<code>ledger/e1_actions.csv</code> 17 行（方法/标准/样品/周期/
+  <strong>闭环判据一律要求台账出现 E1 记录</strong>）。量级
+  <strong>31.7 万~79.6 万元</strong>、并行关键路径 <strong>26 周</strong>（加速寿命支配），
+  全部标 <code>估算-未询价</code>。</p>
+  <p class="src">标准适用性也做了诚实声明：AEC-Q102 是<strong>器件级</strong>，
+  引用为"模组通过 AEC-Q102"是错的；测试直接断言<strong>写了方案不得改变资格判定</strong>。</p></div>
+</div>
+
 <footer class="site">
 本页数字来源：<code>heng</code>（<code>src/smt.py</code> / <code>src/blind.py</code> selftest、
 <code>ledger/blind.jsonl</code> 6 条、<code>ledger/adjudication-P-2026-12-24-02.json</code>）、
 OrcaSlicer 无头切片产物计数、GitHub API（PR #70 状态、GHCR 包数）、
-<code>flow-topological-storage</code> README 与 C-9 结果。
+<code>flow-topological-storage</code> README 与 C-9 结果、
+<code>cave-slam-bench/artifacts/metrics_extended.json</code>（本机复算，Python 3.12.12）、
+<code>minilidar-supply-audit/ledger/{automotive_qualification,e1_actions}.csv</code>。
 分级：<span class="ok">L1 实测</span>（切片/计数）与 <span class="ok">L2 机器可复核</span>（链哈希、三通道）。
 </footer>
 </div></body></html>

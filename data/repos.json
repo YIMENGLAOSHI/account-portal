@@ -1,14 +1,14 @@
 {
  "owner": "YIMENGLAOSHI",
- "retrieved_at": "2026-12-25T14:19:56Z",
- "count": 136,
+ "retrieved_at": "2026-12-26T04:53:00Z",
+ "count": 138,
  "repos": [
   {
    "name": "account-portal",
    "desc": "账号项目矩阵站点：六个工程集群的公开入口，逐页标注证据强度分级（L1-L5）",
-   "size_kb": 0,
+   "size_kb": 56,
    "language": "HTML",
-   "pushed_at": "2026-12-25",
+   "pushed_at": "2026-12-26",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/account-portal"
@@ -26,7 +26,7 @@
   {
    "name": "ai-compute-audit",
    "desc": "?? AI ????????? v1.0(????????+??????+PUE ???)",
-   "size_kb": 19,
+   "size_kb": 20,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -36,7 +36,7 @@
   {
    "name": "ai-lean-math",
    "desc": "AI 数学与 Lean 4 生态盘点 + 接口缺口猜想（物理仿真不在此仓库）",
-   "size_kb": 26,
+   "size_kb": 28,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -56,7 +56,7 @@
   {
    "name": "atg-interface-deconstruction",
    "desc": "Arithmetic tensor geometry as an interface-deconstruction operator inside TOE: methodology, verdicts, protocols and unified-mathematics toolkit",
-   "size_kb": 465,
+   "size_kb": 446,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -66,7 +66,7 @@
   {
    "name": "axiom-debt-dashboard",
    "desc": "research-os S9 emergence (no patents, public incl. failures)",
-   "size_kb": 40,
+   "size_kb": 42,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -106,9 +106,9 @@
   {
    "name": "cave-slam-bench",
    "desc": "?? 2D LiDAR SLAM ??(????):??????????? + ???????,J1-J4 ??? + C1/C2 ???(scouting 03)",
-   "size_kb": 37,
+   "size_kb": 77,
    "language": "Python",
-   "pushed_at": "2026-12-25",
+   "pushed_at": "2026-12-26",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/cave-slam-bench"
@@ -116,7 +116,7 @@
   {
    "name": "cavegs-audit",
    "desc": "3DGS/NeRF ?????????:Chamfer/p95/?????? + ??????? + Cave-in-a-Box ??(scouting 04)",
-   "size_kb": 15,
+   "size_kb": 16,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -126,7 +126,7 @@
   {
    "name": "caveofdr-sim",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 18,
+   "size_kb": 20,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -136,7 +136,7 @@
   {
    "name": "cavewire",
    "desc": "???????????:????/?????/??/UHF ??????????(scouting 06)",
-   "size_kb": 14,
+   "size_kb": 16,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -146,7 +146,7 @@
   {
    "name": "CDSI",
    "desc": "Constraint-Driven Self-Organizing Intelligence — 柔性索网物理智能研究平台",
-   "size_kb": 1043,
+   "size_kb": 1046,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -156,7 +156,7 @@
   {
    "name": "claim-proof-graph",
    "desc": "research-os S9 emergence (no patents, public incl. failures)",
-   "size_kb": 103,
+   "size_kb": 105,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -166,9 +166,9 @@
   {
    "name": "conformance-kit",
    "desc": "Standards as code: cross-domain conformance kits and evidence receipts",
-   "size_kb": 307,
+   "size_kb": 351,
    "language": "Python",
-   "pushed_at": "2026-12-25",
+   "pushed_at": "2026-12-26",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/conformance-kit"
@@ -176,7 +176,7 @@
   {
    "name": "ctdna-internal-archive",
    "desc": "ctDNA 预研私有归档：数据调查、数据接入与申报材料快照（不对外分发）",
-   "size_kb": 41482,
+   "size_kb": 41483,
    "language": "HTML",
    "pushed_at": "2026-12-25",
    "visibility": "private",
@@ -186,7 +186,7 @@
   {
    "name": "ctdna-modeling",
    "desc": "纵向 ctDNA 定量可解释性审计：可复现论文包、FIM/SBC 诊断与证据分级",
-   "size_kb": 3081,
+   "size_kb": 3083,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -196,7 +196,7 @@
   {
    "name": "degeneracy-phase-study",
    "desc": "research-os S9 emergence (no patents, public incl. failures)",
-   "size_kb": 27,
+   "size_kb": 28,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -216,7 +216,7 @@
   {
    "name": "drug-line",
    "desc": "Drug line: reproducible evaluation and polypharmacy evidence layer",
-   "size_kb": 674,
+   "size_kb": 734,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -226,7 +226,7 @@
   {
    "name": "eda-coverage-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 18,
+   "size_kb": 19,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -246,7 +246,7 @@
   {
    "name": "evtol-cost-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 17,
+   "size_kb": 18,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -256,7 +256,7 @@
   {
    "name": "FLORA",
    "desc": "FLORA · Language-Prior Guided Biomolecular Sampling (LPG-BS) — 语言先验→可微势能→可审计采样；TOE-SYLVA 的形式化脊柱与千界花园的生化新枝。",
-   "size_kb": 254,
+   "size_kb": 261,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -276,7 +276,7 @@
   {
    "name": "flow-topological-storage",
    "desc": "流动拓扑存储：research-os 第一个项目，谱指纹码本与抗抽取验证（零硬件实验可复跑）",
-   "size_kb": 165,
+   "size_kb": 167,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -286,12 +286,22 @@
   {
    "name": "frontier-breakthrough",
    "desc": "前沿共生计划：全球 AI for Science 项目目录、证据分级、互补协作与可复现验证。",
-   "size_kb": 69098,
+   "size_kb": 69107,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
    "archived": true,
    "url": "https://github.com/YIMENGLAOSHI/frontier-breakthrough"
+  },
+  {
+   "name": "frontier-watch",
+   "desc": "Frontier protocol radar: distilled acceptance protocols gathered from public frontier discussions, mapped to this account's audit / garden / petro / SYLVA repositories.",
+   "size_kb": 0,
+   "language": "",
+   "pushed_at": "2026-12-26",
+   "visibility": "public",
+   "archived": false,
+   "url": "https://github.com/YIMENGLAOSHI/frontier-watch"
   },
   {
    "name": "fyp109-map",
@@ -306,7 +316,7 @@
   {
    "name": "garden-adapter-core",
    "desc": "Verifiable middleware between AI intent and the physical world: single-source contracts (evidence ladder, approval gates, R4), CapabilityManifest registry, adapter conformance checker, deterministic end-to-end benchmark flow (requirement -> IR -> IFC/DXF -> reconciliation -> ESTIMATE plan/quote -> sha256 capsule). Zero-dependency.",
-   "size_kb": 32,
+   "size_kb": 34,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -426,7 +436,7 @@
   {
    "name": "garden-ecosystem",
    "desc": "Auditable offline-first reliability, world-state, evaluation and research-evidence adapters for BloomBloomGarden",
-   "size_kb": 139947,
+   "size_kb": 139953,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -456,7 +466,7 @@
   {
    "name": "garden-evidence-chain",
    "desc": "已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12-11）",
-   "size_kb": 11,
+   "size_kb": 12,
    "language": "",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -496,7 +506,7 @@
   {
    "name": "garden-freecad-adapter",
    "desc": "Absorbed FreeCAD-MCP surface (MIT upstream, vendored addon) under garden adapter contracts: two-stage discovery, write gates, sha256 receipts. Zero-dependency stdio MCP server.",
-   "size_kb": 91,
+   "size_kb": 93,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -666,7 +676,7 @@
   {
    "name": "garden-self-audit",
    "desc": "已合并至 garden-registry（三仓 Jaccard=1.00 同构，数据分析 2026-12-11）",
-   "size_kb": 14,
+   "size_kb": 15,
    "language": "",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -746,7 +756,7 @@
   {
    "name": "garden-widgets",
    "desc": "Auditable research widgets, static evidence snapshots, and the headless BloomBloomGarden adapter.",
-   "size_kb": 1753,
+   "size_kb": 1758,
    "language": "HTML",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -776,7 +786,7 @@
   {
    "name": "heng",
    "desc": "Heng research compiler v0.1 seed: evidence-centric research units -> normalized dual-style proofs -> independent Lean/Agda backends -> counterexample attack -> two-dimensional evidence records. Design: evidence-schema docs/45.",
-   "size_kb": 76,
+   "size_kb": 78,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -786,7 +796,7 @@
   {
    "name": "hop-damping-sweep",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 18,
+   "size_kb": 19,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -796,7 +806,7 @@
   {
    "name": "hoptether",
    "desc": "HopTether ??-??????:???????(360??)+ ????? + ???????(scouting 01 ???)",
-   "size_kb": 27,
+   "size_kb": 29,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -806,7 +816,7 @@
   {
    "name": "hopto-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 15,
+   "size_kb": 17,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -816,7 +826,7 @@
   {
    "name": "humanoid-joint-bench",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 24,
+   "size_kb": 26,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -826,7 +836,7 @@
   {
    "name": "hydrogen-lcoh",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 23,
+   "size_kb": 25,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -836,7 +846,7 @@
   {
    "name": "leo-constellation-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 17,
+   "size_kb": 18,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -856,7 +866,7 @@
   {
    "name": "medimaging-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 30,
+   "size_kb": 32,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -866,9 +876,9 @@
   {
    "name": "minilidar-supply-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 14,
+   "size_kb": 38,
    "language": "Python",
-   "pushed_at": "2026-12-25",
+   "pushed_at": "2026-12-26",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/minilidar-supply-audit"
@@ -886,7 +896,7 @@
   {
    "name": "node-chwirut-holdout",
    "desc": "生态L2真数据金标准节点：NIST Chwirut2 留出协议的独立stdlib复现（双通道+负对照+拟前冻结）",
-   "size_kb": 20,
+   "size_kb": 24,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -896,7 +906,7 @@
   {
    "name": "node-fatigue-surrogate",
    "desc": "SID v2 生态首个 L2 工程域金标准节点：结构疲劳寿命 surrogate 的可复算验证（拟合/留出复算/负对照/过拟合探针，stdlib，测试通过）。MIT。缺真实S-N数据，当前判 Indicator。",
-   "size_kb": 12,
+   "size_kb": 14,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -906,7 +916,7 @@
   {
    "name": "observer-method-gardener",
    "desc": "Source-aware method cards and evidence-boundary tests for the Kimi garden theory-development workflow.",
-   "size_kb": 4118,
+   "size_kb": 4129,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -926,7 +936,7 @@
   {
    "name": "other-med-literature",
    "desc": "全国其他医学院校文献研究：师资名册、论文元数据、开放获取全文索引与批判",
-   "size_kb": 1286978,
+   "size_kb": 1286942,
    "language": "HTML",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -956,7 +966,7 @@
   {
    "name": "petro-crosswalk",
    "desc": "P系·六轴×多平台×产品映射+SID-F*失效模式表",
-   "size_kb": 14,
+   "size_kb": 16,
    "language": "",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -1086,7 +1096,7 @@
   {
    "name": "petro-templates",
    "desc": "P系·能源与化工域可fork全套模板(五级证据+SID-F*失效码)",
-   "size_kb": 19,
+   "size_kb": 21,
    "language": "",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -1096,7 +1106,7 @@
   {
    "name": "PFE",
    "desc": "PFE（Precision Fitting Engineering，精密拟合工程）是 TOE-SYLVA 中为代理模型（Surrogate Model）建立的完整工程方法论体系。它的核心定位不是物理理论，而是工程工具——专门解决「如何用拟合模型安全、可信、可部署地替代昂贵仿真或真实实验」。",
-   "size_kb": 120409,
+   "size_kb": 120416,
    "language": "Lean",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -1116,7 +1126,7 @@
   {
    "name": "proof-kernel-m0",
    "desc": "M0: certificate -> prescreen -> Lean kernel verdict -> negative control (no training, no mathlib, empty axiom sets)",
-   "size_kb": 117,
+   "size_kb": 119,
    "language": "Lean",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -1126,7 +1136,7 @@
   {
    "name": "research-os",
    "desc": "科研+产品流水线：S0–S9、四门五态、猜想登记册与开放模板（千界花园方法层）",
-   "size_kb": 79,
+   "size_kb": 78,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -1176,7 +1186,7 @@
   {
    "name": "score-universal-ir",
    "desc": "通用乐谱 IR：规则即数据的双向无损编解码 + 跨语料库 AI 桥接。任意记谱法以声明式规则接入，JSONL 训练语料随时投喂大模型（零依赖）",
-   "size_kb": 2086398,
+   "size_kb": 2086446,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -1196,7 +1206,7 @@
   {
    "name": "semi-equip-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 21,
+   "size_kb": 22,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -1206,7 +1216,7 @@
   {
    "name": "solid-state-audit",
    "desc": "???????????? v1.0(GB/T 43568-2026 ???+????+?????)",
-   "size_kb": 18,
+   "size_kb": 20,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -1216,7 +1226,7 @@
   {
    "name": "surgical-robot-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 19,
+   "size_kb": 21,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -1226,7 +1236,7 @@
   {
    "name": "sylva-cnf-theory",
    "desc": "TOE-SYLVA 拆分：CNF/质空论思辨理论 corpus（量子引力/GUT/SUSY/暗部门 + CNF 跨域应用）。启发层，非已证。",
-   "size_kb": 2,
+   "size_kb": 4,
    "language": "",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -1256,7 +1266,7 @@
   {
    "name": "sylva-papers",
    "desc": "TOE-SYLVA 拆分：论文/投稿/审计 corpus + papers<->Lean 血缘登记。",
-   "size_kb": 2,
+   "size_kb": 3,
    "language": "",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -1266,7 +1276,7 @@
   {
    "name": "sylva-proven-corpus",
    "desc": "TOE-SYLVA 拆分：28.8 万 SYLVA_Proven* 批量平凡定理语料 + 生成器源码，作反向蒸馏/压力测试基准。",
-   "size_kb": 149606,
+   "size_kb": 149608,
    "language": "Lean",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -1304,11 +1314,21 @@
    "url": "https://github.com/YIMENGLAOSHI/sylva-vea"
   },
   {
+   "name": "TOE-Computational-Experiments",
+   "desc": "统一实验契约 + E01 有限局域因果网络实验：预注册判据、五维验收闸、否证台账。SIMULATION_ONLY, evidence ceiling E4_local_numeric.",
+   "size_kb": 424,
+   "language": "Python",
+   "pushed_at": "2026-12-26",
+   "visibility": "private",
+   "archived": false,
+   "url": "https://github.com/YIMENGLAOSHI/TOE-Computational-Experiments"
+  },
+  {
    "name": "TOE-SYLVA",
    "desc": "可审查的数学物理与形式化研究工程：以明确模型、机器证明、数值计算与证据治理研究跨尺度结构；不宣称已完成万物理论。",
-   "size_kb": 421607,
+   "size_kb": 421651,
    "language": "Lean",
-   "pushed_at": "2026-12-25",
+   "pushed_at": "2026-12-26",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/TOE-SYLVA"
@@ -1316,7 +1336,7 @@
   {
    "name": "toe-verification",
    "desc": "TOE-SYLVA 拆分：真实证明率仪表盘 / 血缘校验 / 诚实审计 / 数值验证工具集（零依赖）。",
-   "size_kb": 81,
+   "size_kb": 83,
    "language": "Python",
    "pushed_at": "2026-12-25",
    "visibility": "public",
@@ -1336,9 +1356,9 @@
   {
    "name": "vehicle-universal-ir",
    "desc": "通用载具中间表示（VehicleIR）与快慢双车道执行框架：物理裁决层与底盘无关，输入/输出按底盘冻结适配器，慢车道 LLM 永不进控制链。SIMULATION_ONLY v0.1。",
-   "size_kb": 189,
+   "size_kb": 393,
    "language": "Python",
-   "pushed_at": "2026-12-25",
+   "pushed_at": "2026-12-26",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/vehicle-universal-ir"
@@ -1346,9 +1366,9 @@
   {
    "name": "YIMENGLAOSHI",
    "desc": "一梦的研究门户：TOE-SYLVA → PFE 理论线，BloomBloomGarden 工程线与卫星仓索引、在线入口与当前阶段",
-   "size_kb": 1147,
+   "size_kb": 1148,
    "language": "Python",
-   "pushed_at": "2026-12-25",
+   "pushed_at": "2026-12-26",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/YIMENGLAOSHI"
@@ -1356,7 +1376,7 @@
   {
    "name": "YIMENGLAOSHI.github.io",
    "desc": "Redirect to urban-rural-cluster-sim",
-   "size_kb": 9,
+   "size_kb": 11,
    "language": "HTML",
    "pushed_at": "2026-12-25",
    "visibility": "public",
