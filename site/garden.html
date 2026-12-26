@@ -20,7 +20,7 @@
   <div class="kpi"><b>24</b><span>研究线 / 公共品线（目录自述）</span></div>
   <div class="kpi"><b>3</b><span>预注册实验——结论全部为阴性</span></div>
   <div class="kpi"><b>28</b><span>模拟器自检断言（全过）</span></div>
-  <div class="kpi"><b>134</b><span>实时收割的仓库节点数</span></div>
+  <div class="kpi"><b>58</b><span>按真实活动口径判定为 stale 的仓（旧口径误报 0）</span></div>
 </div>
 
 <h2>底座：一条命令跑完的六步</h2>
@@ -48,17 +48,27 @@
 <h2>模拟器：把"线之间怎么互相影响"变成可算的东西</h2>
 <p><code>garden-simulator</code> 把每条线当作节点，用依赖 / 契约 / 冗余 / 失效传播 /
 资源博弈规则推导涌现结论。当前规模：静态快照 <strong>35 节点 / 22 边</strong>；
-实时收割 <strong>134 节点</strong>（快照时间戳记在数据文件里）。</p>
+实时收割 <strong>136 节点 / 606 边</strong>（快照时间戳与判据口径都记在数据文件里）。</p>
 <p>能力：<code>sim_analyze</code> 环检测（迭代 Tarjan SCC，找出"谁先开工都等不到"的死锁）、
 <code>sim_spill</code> 渗流与解除阻塞（区分"自动突破"与"只是可以开工"）、
 <code>sim_cf</code> 反事实、<code>sim_bet</code> 目标对照（点亮最多项目 vs 离收益节点结构距离最近）。</p>
 <div class="note">
-<strong>它被抓到的两个真问题</strong>（都写进仓内，不粉饰）：
+<strong>它被抓到的三个真问题</strong>（都写进仓内，不粉饰）：
 ① 运行脚本硬编码了本机绝对路径，换机即崩——改为仓内默认 + 环境变量覆盖；
 ② README 声称"重跑即得同样结论"，实测<strong>不成立</strong>：预算贪心的候选从 set 迭代，
 并列最优时随 <code>PYTHONHASHSEED</code> 漂移，同一份数据两次跑结果不同。
-修复后用 seed 0/1/7/42 各跑一遍，输出 sha 全一致，自检 28 条断言全过。
+修复后用 seed 0/1/7/42 各跑一遍，输出 sha 全一致，自检 50 条断言全过；
+③ <strong>账号新鲜度报的 <code>stale: 0</code> 是假的</strong>——第一版只按 <code>ci:</code> 前缀
+过滤批量提交，仍得到 0；真因是账号还做过多轮<strong>非 ci: 前缀</strong>的全账号铺量
+（<code>docs(license):</code> 覆盖 95 仓、<code>docs(readme):</code> 覆盖 84 仓）。
+改成数据驱动的铺量识别后，<strong>同一份提交缓存、只换判据</strong>：
+<span class="bad">旧口径 open 122 / stale 0</span> → <span class="ok">新口径 open 64 / stale 58</span>；
+分布还是双峰（≤2 天 60 仓、2–10 天仅 8 仓、&gt;10 天 54 仓）。
+也就是说账号约一半是建号后只被铺量刷过的<strong>休眠脚手架</strong>，不是"全部活跃"。
 </div>
+<p class="src">对照为什么必须离线：两次联网抓取之间账号本身又在提交，
+分不清差异来自判据改动还是真实活动。因此收割时会落盘 <code>commits_live.json</code>，
+用 <code>--from-cache</code>（含 <code>--no-sweep</code> 对照口径）重算。</p>
 
 <h2>sim-to-real 保真度：三个预注册实验，登记全为「未通过」</h2>
 <p><code>garden-sim2real</code> 提供 <code>gap_metrics.py</code>（bias / RMSE / nRMSE / max +
@@ -95,7 +105,7 @@
 
 <footer class="site">
 本页数字来源：<code>garden-simulator</code>（<code>data/graph.json</code> 35/22、
-<code>data/graph_live.json</code> 134 节点、自检 28 断言 PASS）、
+<code>data/graph_live.json</code> 136 节点 / 606 边、自检 50 断言 PASS）、
 <code>garden-sim2real</code>（三实验 null 登记）、<code>garden-index</code>（24 条线）。
 所有仓库均公开，CI 可查。
 </footer>
