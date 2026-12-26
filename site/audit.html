@@ -22,7 +22,7 @@
   <div class="kpi"><b>15/15</b><span>heng SMT 全域核自检</span></div>
   <div class="kpi"><b>14/14</b><span>heng 盲登记链自检</span></div>
   <div class="kpi"><b>20000</b><span>P-02 盲预测复核样本量</span></div>
-  <div class="kpi"><b>2/3</b><span>盲预言已裁决（P-01、P-02 均 supported；P-03 待外部数据）</span></div>
+  <div class="kpi"><b>3+1</b><span>盲预言：3 条 supported，1 条判 NOT_ADJUDICABLE（缺定义，不硬判）</span></div>
   <div class="kpi"><b>0</b><span>证据工件 U+FFFD（修复并全量重生成后）</span></div>
   <div class="kpi"><b>121</b><span>账号 GHCR 公开容器包</span></div>
 </div>
@@ -89,6 +89,41 @@ C2 ✓（最早的 run#241 <code>success</code>）、C3 ✓（之后 main 上无
 <strong>错了</strong>——<code>src/heng.py</code> 的 <code>AGDA_CANDS</code> 就列着
 <code>D:\tools\agda\agda.exe</code>，我当时只查了 PATH。
 断言"做不到"之前，先查仓库里已有的能力声明。</p>
+
+<h3>P-03：判 NOT_ADJUDICABLE，而不是硬判</h3>
+<p>预言原文是"存在临界丢失率 <code>f*(K)</code>，且 <code>f*(4) ∈ (0.14, 0.29)</code>"。
+检索整个 FTS 仓后发现：<strong>这个量从未被定义过</strong>——既有 18 个 <code>.py</code>、
+25 个 <code>.md</code> 对 <code>f_star / f* / 临界 / critical / percolat</code>
+<strong>零命中</strong>；文档里唯一相关的是《协议规范》的<strong>适用域声称</strong>
+（P2 ≤14%、P1 ≤33%），那是可声明的上界，不是临界点的定义
+（没说 f 的口径、图族、成功判据与定位方法）。</p>
+<p class="src">此时随手挑个估计器算个数再宣称"预测成立/不成立"，就是<strong>事后拟合</strong>——
+把封存时并不存在的口径冒充成封存时的口径。所以 P-03 保持
+<span class="warn">NOT_ADJUDICABLE</span>：不删除、不追认，检索证据写进裁决件。</p>
+
+<h3>P-04：先封存口径，再跑实验 → supported（四条不利保留同时写）</h3>
+<p>正确顺序是：写定义 → 封存指纹 → 才运行。C-11 的合格判据沿用本仓既有纪律
+（《协议规范》第 3 条的 C-009 三项）：<code>effective_K == K</code>
+（C-4 抓过聚类退化：请求 4 簇实得 2–3 簇，保持率恰等于多数类基线，那是 <strong>0 比特</strong>）、
+保持率 ≥0.50、净增益 ≥0.05、Wilson 95% 下界 &gt; 多数类基线。
+预注册还<strong>事先规定只用 n=20 裁决</strong>（f 分辨率最高），n=12/16 报告但不进裁决——
+为的就是防"三个 n 里挑一个进区间的"多重比较。</p>
+<p>实测 n=20：f ≤ 0.2 全过、f ≥ 0.25 全败，干净交叉 →
+<code>f*(4) = 0.2 ∈ (0.14, 0.29)</code> → <span class="ok">supported</span>。</p>
+<table>
+<thead><tr><th>n</th><th class="num">f*(4)</th><th>必须一起读的事实</th></tr></thead>
+<tbody>
+<tr><td>12</td><td class="num">0.0833</td><td>仅 1 格过线。换成 n=12 裁决即 not_supported——
+但口径已封存，<strong>不得因结果换 n</strong></td></tr>
+<tr><td>16</td><td class="num">≥0.3125</td><td class="bad">网格上界假象：TRANS@0.25 一路过到被测最大值，
+根本没定位到交叉点；不能读成"扛住 31% 丢失"</td></tr>
+<tr><td>20</td><td class="num">0.2</td><td>进裁决的那条，但 f=0.2 处 R=0.50
+<strong>正好压线</strong>（靠 net=0.25、wilson=0.352&gt;base=0.25 过关），属边界上的通过</td></tr>
+</tbody>
+</table>
+<p><code>f*(4)</code> 随 n <strong>非单调</strong>（0.083 → ≥0.3125 → 0.2）：当前口径下
+"临界丢失率"对规模敏感，<strong>还不是 n-无关的常数</strong>。而 C1 有效簇守卫本轮
+<strong>从未触发</strong>（所有格 effK=4），属备而未用，不能声称这次防住了什么。</p>
 
 <h2>物理可制造性：无头切片实测</h2>
 <p>形式化之外还要防"仿真绿、实物造不出"。用 OrcaSlicer 命令行做真切片，逐段核产物：</p>
