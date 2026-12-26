@@ -219,6 +219,41 @@ ZV 整形  一步加速度 → 两个半幅脉冲，相隔半个摆周期
       保留不改历史）。</li>
 </ul>
 
+<h2>做成可安装的产品，以及真实行驶记录通路</h2>
+<ul>
+  <li><b>一条更正（重要）</b>：上一轮我说"解公开行驶记录要装 openpilot 整套构建链"——<b>错了</b>。
+      实查：cereal 仓库<b>不含任何 schema</b>（47 个文件，全是 msgq 与构建脚本），而
+      <b>opendbc 自带 <code>rlog.capnp</code></b>，注释原话 "Minimal schema for parsing rlog CAN messages"。
+      于是通路缩成三个纯 pip 包：<code>pycapnp + zstandard + cantools</code>，无构建链。</li>
+  <li><b>取址规则取自官方 loader 源码（MIT），不靠猜</b>：真实路径是
+      <code>segments/&lt;设备&gt;/&lt;路线&gt;/&lt;段号&gt;/rlog.zst</code>（<code>database.json</code> 末尾的
+      <code>/s</code> 是选择器要剥掉），且文件是 <b>Git LFS 指针</b>，需向
+      <code>&lt;repo&gt;.git/info/lfs/objects/batch</code> 换真地址。本地实测一段 RAV4：
+      下载 1,208,791 B → <b>sha256 与指针逐字节一致</b> → zstd 解出 <b>5,841,024 B</b>。</li>
+  <li><b>本机卡点如实报，不静默降级</b>：<code>pycapnp</code>（2.3.0 与 2.2.1 都一样）在本机
+      Python 3.12 上载入<b>任何</b> schema 都会让进程硬退（0xC0000409），同进程 <code>try/except</code>
+      抓不住 → 用<b>子进程退出码</b>判定，<code>drive-gate check</code> 第 4 项直接显示
+      <code>[不可用]</code>。</li>
+  <li><b>可安装已端到端验证</b>：<code>pyproject.toml</code> + <code>drive-gate</code> 命令行
+      （<code>check / profiles / auto / segments / rlog / record / shadow</code>）；
+      <b>版本单源</b>（<code>dynamic=["version"]</code> 读 <code>drive_gate.__version__</code>，不再多处各写一份）；
+      <b>车辆档案随包发布</b>（否则装进 site-packages 就找不到）。
+      <code>pip wheel</code> 出 56,801 B 的 wheel，装进新建 venv 后<b>在仓库外（<code>C:\</code>）</b>
+      跑 <code>drive-gate profiles / check / segments</code> 全正常；CI 的 <code>install</code> job
+      把"仓库外运行"与"wheel 内含 ≥10 份档案"写成断言。
+      三个 <code>tools/*.py</code> 收进包内并<b>删掉重复入口</b>（一个功能两个入口必漂）。</li>
+  <li><b>两个真 bug 是被测试/自检抓出来的</b>：① 减速度<b>分位数方向反了</b>——原实现按带符号值排序，
+      导致 p50=4.0 而 p90=0.5（分位越大反而是越轻的刹车）；按这个出"真实减速度分布"结论会整体颠倒。
+      改为按幅值排序，并加方向锁测试。② <code>profiles</code> 表把手工档案的实测标成"法规下界"
+      （只查 <code>max_decel_mps2</code>，而手工档案的键叫 <code>a_max_dry_mps2</code>）。</li>
+  <li><b>PyPI 现状不粉饰</b>：名字 <code>drive-gate</code> 实查未被占用；<code>release.yml</code> 备好
+      OIDC 可信发布与 token 双通路，并支持干跑。<b>但可信发布方需人在 pypi.org 侧登记一次</b>
+      （Owner/Repo/Workflow 三项），本机也无 PyPI 凭据，所以
+      <b><code>pip install drive-gate</code> 尚未真正生效</b>——目前只能
+      <code>pip install git+https://github.com/YIMENGLAOSHI/drive-gate-rav4.git</code>。
+      "可安装"已验证，"已发布"没有，两者不混为一谈。</li>
+</ul>
+
 <h2>边界（明确不声称）</h2>
 <ul>
   <li>无功能安全论证；<code>sim_only</code> 是强制字段。</li>
