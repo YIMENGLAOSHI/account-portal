@@ -162,6 +162,34 @@ ZV 整形  一步加速度 → 两个半幅脉冲，相隔半个摆周期
       消费侧四条硬钳制——只修参数不碰指令、幅度 ±0.25、PHYS1 不可逾越、哈希篡改拒用。</li>
 </ul>
 
+<h2>首个带真实参数的消费方：<code>drive-gate-rav4</code>（L2 反算 + L3 公开实测）</h2>
+<ul>
+  <li><b>选车由数据决定，不由偏好决定</b>：公开 MIT 行驶数据集里
+      <code>TOYOTA_RAV4_TSS2</code> 11,387 段 + <code>..._2023</code> 5,170 段 = <b>16,557 段</b>，
+      而 <code>RAM_1500_5TH_GEN</code> 仅 4,086；且 Ram 的 ACC 属配置包依赖（官方买家指南：随
+      Advanced Safety Group / M1 提供），RAV4 的 ACC+车道居中为标配。<b>故主力换 RAV4</b>。</li>
+  <li><b>物理量有出处</b>：70–0 mph = 179 ft 与 100–0 mph = 367 ft 为第三方仪器实测（L3），
+      反算 <code>a = v²/(2d)</code> 得 <b>8.973</b> 与 <b>8.933 m/s²</b>（L2 闭式可复算），
+      两条独立实测差 <b>0.45%</b>——互证通过才进档案。整备 3875 lb、滑移圆 0.80 g、盘径、轮胎同源。</li>
+  <li><b>来路门</b>：档案里任何缺 <code>source</code>/<code>derivation</code> 的数字直接拒绝装载，
+      裸数字、<code>kind=from_experience</code>、占位整数（0.80/1.00 一类）单独点名。
+      未测项一律 <code>null</code>（湿滑/砂石/积雪 μ、满载、热衰减、实车反应时间），
+      让内核标 <code>absent</code> 而不是假装考虑过。</li>
+  <li><b>来源头门</b>：行驶记录首行必须带 <code>{"header":true,"source":"can|device"}</code>，否则拒跑；
+      非车端来源自动打 <code>data_class=fixture</code>，演示件不可能冒充车端数据。回执逐帧哈希链，
+      含正向对照（未篡改时逐帧可复算）。</li>
+  <li><b>非执行门</b>：LLM 输出只保留 <code>advisory_text</code> 与 <code>requested_action</code>，
+      出现执行字段即丢弃并记账；动作只许更保守，放松一律拒绝。带/不带建议各跑一次内核，
+      断言执行语义（payload、<code>a_target_frac</code>、lane）与动作级逐字不变；
+      <code>lane="slow_advice"</code> 由内核构造保证 <code>payload={}</code>。</li>
+  <li><b>仍如实标 <code>sim_only=true</code></b>：<code>decide()</code> 对
+      <code>profile_override</code> 一律强制该标记（"不许用覆盖来假装上过真车"），
+      调用侧无权自行摘除；消费方仓的校验进一步要求提供在环记录链与非零帧数才允许为 <code>false</code>。</li>
+  <li><b>数据通路边界</b>：<code>.zst</code> rlog 需 cereal schema + openpilot 栈方可解物理量，
+      本仓不伪装已解出；上车真实数据入口是只读 CAN 采集器（DBC 取 opendbc，MIT），
+      无硬件即报错退出，不退化成假数据。前车间距不在 CAN 上，缺该量即按无目标处理。</li>
+</ul>
+
 <h2>边界（明确不声称）</h2>
 <ul>
   <li>无功能安全论证；<code>sim_only</code> 是强制字段。</li>

@@ -17,7 +17,7 @@ DATA = os.path.join(HERE, "data", "repos.json")
 
 # 集群归类：按仓名前缀/关键词，顺序即优先级（第一个命中生效）
 CLUSTERS = [
-    ("载具与实时裁决", "vehicle-ir.html", ("vehicle-universal-ir",)),
+    ("载具与实时裁决", "vehicle-ir.html", ("vehicle-universal-ir", "drive-gate")),
     ("跨物种基因契约", "bioir.html", ("bioir-spec", "genome-evolution", "ctdna")),
     ("乐谱与声音工程", "music.html", ("score-universal-ir", "bloom-scores", "duanxian")),
     ("形式化与精密拟合", "sylva.html", ("TOE-SYLVA", "sylva-", "PFE")),
