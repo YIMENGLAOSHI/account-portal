@@ -190,6 +190,35 @@ ZV 整形  一步加速度 → 两个半幅脉冲，相隔半个摆周期
       无硬件即报错退出，不退化成假数据。前车间距不在 CAN 上，缺该量即按无目标处理。</li>
 </ul>
 
+<h2>自动适配任意车：不替某台车假设配置</h2>
+<ul>
+  <li><b>前提被纠正</b>：用户没有车，且"你自己在找有 ACC 的车"本身就是假设。
+      故选车逻辑作废，改为<b>输入平台代码或 VIN → 输出档案</b>。</li>
+  <li><b>一手来源三块</b>：opendbc（MIT）AST 解析 <b>206 个平台</b>的
+      <code>CarSpecs</code>（轴距/转向比/质心前移/胎刚系数/最低转向车速，档案记 <code>文件:行号</code>）；
+      <code>CarDocs.package</code> 给出<b>哪些平台需要车辆自带选装包</b>——206 个里 <b>81 个需要</b>
+      （IONIQ 5 要 Highway Driving Assist、F-150 要 Co-Pilot360 Assist 2.0、Bolt EUV 要带 ACC 的 2LT）；
+      制动能力取 <b>49 CFR 571.135 S7.7.4(a)</b>（eCFR 原文核过）：100 km/h 至停 ≤70 m、发动机熄火、
+      踏板力 ≤500 N → 反算 <b>a ≥ 5.511 m/s²</b>，对任何美国合法轻车都成立，因此能对任意车给保守默认。</li>
+  <li><b>质量走 VIN</b>：NHTSA vPIC <code>DecodeVinValues</code> 给 <code>CurbWeightLB</code>，
+      缺失时用 <code>GVWR</code> 等级上界并标明是保守替代。<b>踩过的坑如实记</b>：
+      第一版用 <code>getmodelsformakeyear</code> 取质量，实查该接口只返回
+      <code>Make_ID/Make_Name/Model_ID/Model_Name</code>，<b>不含任何重量字段</b>——四个车型全取回 <code>None</code>
+      才暴露，属拿错接口而非网络问题。</li>
+  <li><b>传闻升级为出处</b>：<code>RAM_1500_5TH_GEN</code> 的 <code>minSteerSpeed = 14.5 m/s</code>（≈32 mph）
+      来自 opendbc 源码；此前"Ram 低速转向锁 ~32 mph"只有社群实测说法。该值直接喂能力门 CAP2
+      （低于此速 <code>stop→evade</code> 被挡回 <code>stop</code>）。其余 8 个平台为 0.0，无此限制。</li>
+  <li><b>拒绝跨代际搬用</b>：手头的 70–0=179 ft 实测属 <b>2026 款（已换代）</b>，而
+      <code>TOYOTA_RAV4_TSS2</code>/<code>..._2023</code> 覆盖第五代，故<b>不注入</b>这两个平台，
+      一律用法规下界；理由写死在 <code>vehicles/measured_overrides.json</code>。</li>
+  <li><b>匹配不上就停</b>：VIN 指向 opendbc 未覆盖的年款（如 2003 Honda Accord，vPIC 解码成功）时
+      <b>报错退出</b>，不硬塞"最像的平台"；非法 VIN 在本地即拒。质量缺失则留 <code>null</code>，
+      由内核标 <code>mass_model=absent_no_ref_mass</code>，不填"典型值"。</li>
+  <li><b>状态</b>：9 份自动档案全过来路门；测试 42 → <b>54 项</b>；CI <code>62c5cf1</code>
+      <span class="ok">success</span>（前一提交 <code>1e05910</code> 因漏 <code>git add</code> 报红，
+      保留不改历史）。</li>
+</ul>
+
 <h2>边界（明确不声称）</h2>
 <ul>
   <li>无功能安全论证；<code>sim_only</code> 是强制字段。</li>

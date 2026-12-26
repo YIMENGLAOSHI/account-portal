@@ -1,6 +1,6 @@
 {
  "owner": "YIMENGLAOSHI",
- "retrieved_at": "2026-12-26T11:54:51Z",
+ "retrieved_at": "2026-12-26T12:35:37Z",
  "count": 140,
  "repos": [
   {
@@ -166,7 +166,7 @@
   {
    "name": "conformance-kit",
    "desc": "Standards as code: cross-domain conformance kits and evidence receipts",
-   "size_kb": 607,
+   "size_kb": 656,
    "language": "Python",
    "pushed_at": "2026-12-26",
    "visibility": "public",
@@ -215,7 +215,7 @@
   },
   {
    "name": "drive-gate-rav4",
-   "desc": "有出处的物理量 + 只能说话的 LLM：RAV4 实测档案、影子模式回执链、非执行建议通道",
+   "desc": "自动适配任意车：opendbc 一手平台参数 + 49 CFR 571.135 法规制动下界 + vPIC VIN 质量；影子模式回执哈希链；LLM 只出建议、结构上没有执行字段",
    "size_kb": 0,
    "language": "Python",
    "pushed_at": "2026-12-26",
@@ -1346,7 +1346,7 @@
   {
    "name": "TOE-SYLVA",
    "desc": "可审查的数学物理与形式化研究工程：以明确模型、机器证明、数值计算与证据治理研究跨尺度结构；不宣称已完成万物理论。",
-   "size_kb": 423410,
+   "size_kb": 423426,
    "language": "Lean",
    "pushed_at": "2026-12-26",
    "visibility": "public",
@@ -1376,7 +1376,7 @@
   {
    "name": "vehicle-universal-ir",
    "desc": "通用载具中间表示（VehicleIR）与快慢双车道执行框架：物理裁决层与底盘无关，输入/输出按底盘冻结适配器，慢车道 LLM 永不进控制链。SIMULATION_ONLY v0.1。",
-   "size_kb": 393,
+   "size_kb": 432,
    "language": "Python",
    "pushed_at": "2026-12-26",
    "visibility": "public",
