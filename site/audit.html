@@ -22,6 +22,8 @@
   <div class="kpi"><b>15/15</b><span>heng SMT 全域核自检</span></div>
   <div class="kpi"><b>14/14</b><span>heng 盲登记链自检</span></div>
   <div class="kpi"><b>20000</b><span>P-02 盲预测复核样本量</span></div>
+  <div class="kpi"><b>2/3</b><span>盲预言已裁决（P-01、P-02 均 supported；P-03 待外部数据）</span></div>
+  <div class="kpi"><b>0</b><span>证据工件 U+FFFD（修复并全量重生成后）</span></div>
   <div class="kpi"><b>121</b><span>账号 GHCR 公开容器包</span></div>
 </div>
 
@@ -45,6 +47,49 @@ seal anchor = github:YIMENGLAOSHI/heng:1f9ddb80…:ledger/blind.jsonl  verified=
 根因是求解器在<strong>并列最小点</strong>上的选择差异。于是判定口径从"比坐标"改成
 "比（判定结论, 最小坐标和）"，并列另记。<span class="src">这条差异没有被藏起来，它写进了裁决文件。</span></p>
 
+<h3>P-01：等了一个预言该等的东西之后，裁决为 supported</h3>
+<p>预言原文（<span class="ok">L2 机器可复核</span>，语句指纹
+<code>7cf1192b…</code> 已封存于 <code>blind.jsonl</code> seq=1）：
+"PR #70 合并进 main 后，针对该合并提交的<strong>首个</strong> evidence-schema workflow run
+结论为 success，且达成前<strong>不需要任何追加修复提交</strong>。"</p>
+<p>裁决器 <code>src/adjudicate_p1.py</code> 的三条判据是<strong>在合并之前写死的</strong>；
+未合并时它退出码 3 且<strong>不产出任何文件</strong>——写个 <code>pending</code> 会被后人
+当成"已在走流程"。合并后实测：C1 ✓（合并提交 <code>bd9ec35a</code> 上有 3 条 push/main run）、
+C2 ✓（最早的 run#241 <code>success</code>）、C3 ✓（之后 main 上无其他提交）
+→ <strong>supported</strong>。</p>
+<div class="note">
+裁决时撞上一个真实的<strong>口径歧义</strong>：同一次 push 触发 3 个 workflow，
+<code>created_at</code> 完全相同，"首个"在时间上不唯一。本次三条结论一致（全 success），
+所以任何读法同解；但并列检测规则是<strong>看到数据之后</strong>才补的，
+这一点连同"该细化不可能改变结论"一起写进产物的 <code>protocol_amendments</code>，
+不假装一开始就写了。补进 <code>PROTOCOL</code> 后 <code>protocol_fp</code>
+从 <code>0d1ffbd5</code> 变为 <code>ed70c534</code>——指纹真的在拦口径漂移。
+</div>
+<p class="src">另修一个<strong>文实不符</strong>：实现里有 <code>ambiguous</code> 分支，
+而声明的 <code>verdict_rule</code> 没写它。已补，并加测试断言
+"声明的结论集合 == 实现返回的结论集合"。</p>
+
+<h3>顺手扫出：一个已提交的证据工件被污染（已修）</h3>
+<p><code>units/evidence/bad_claim.evidence.json</code> 含 <strong>2 处 U+FFFD</strong>。
+两个生成器缺陷都在 <code>src/heng.py</code>，都修在根上而不是只修产物：</p>
+<ul>
+  <li><b>Agda 侧</b>：<code>text=True, encoding="utf-8", errors="replace"</code>。
+      Agda 按活动代码页写 stdout，报错里的 <code>≡</code>(U+2261) 是两个非 UTF-8 字节
+      → 各替换成一个 U+FFFD，<strong>数目正好对得上</strong>。</li>
+  <li><b>Lean 侧（更危险）</b>：<code>(p.stderr or p.stdout or "")</code>。
+      Lean 把<strong>编译错误写在 stdout</strong>，elan 的
+      <code>warning: failed to query latest release</code> 在 stderr
+      → <code>or</code> 短路后证据里只剩那行警告，<strong>判定依据整段丢失</strong>。
+      msg 看着有内容，实际不含结论。</li>
+</ul>
+<p>全量重生成 5 个证据文件后核对：<strong>U+FFFD 归零，status / 指纹 / 结论四项全部未变</strong>
+（只新增 <code>output_encoding</code> 审计字段）——修复是纯证据保真，没动任何判定。
+<code>selftest 11/11 PASS</code>。</p>
+<p class="src">这里也有一条我的错误结论要更正：初版登记写"本机没有 Agda，无法逐字重跑"。
+<strong>错了</strong>——<code>src/heng.py</code> 的 <code>AGDA_CANDS</code> 就列着
+<code>D:\tools\agda\agda.exe</code>，我当时只查了 PATH。
+断言"做不到"之前，先查仓库里已有的能力声明。</p>
+
 <h2>物理可制造性：无头切片实测</h2>
 <p>形式化之外还要防"仿真绿、实物造不出"。用 OrcaSlicer 命令行做真切片，逐段核产物：</p>
 <table>
@@ -65,10 +110,12 @@ seal anchor = github:YIMENGLAOSHI/heng:1f9ddb80…:ledger/blind.jsonl  verified=
 <div class="grid">
   <div class="card"><h3>evidence-schema</h3>
   <p class="tag">全生态证据格式单一映射源</p>
-  <p>五级量表、SHA-256 快照、append-only 台账与状态词表。135 仓的结论登记都走同一套格式，
+  <p>五级量表、SHA-256 快照、append-only 台账与状态词表。138 仓的结论登记都走同一套格式，
   避免"每个项目自己定义成功"。<br>
-  当前状态：PR #70（R6 全域核口径 + 17 判例）CI 三项全绿、<strong>尚未合并</strong>——
-  依赖它的盲预测 P-01 因此仍待裁决，没有为了赶进度先合。</p></div>
+  PR #70（R6 全域核口径 + 17 判例）已于 2026-12-26 合并，
+  merge commit <code>bd9ec35a</code>，首条 CI run <code>success</code>——
+  依赖它的盲预测 P-01 因此完成裁决（<span class="ok">supported</span>）。
+  <strong>合并前它一直挂着没被自合</strong>，等的是授权而不是忘记。</p></div>
   <div class="card"><h3>seam-audit</h3>
   <p class="tag">通用接缝审计器</p>
   <p>把"分块生成再拼接"的接缝变成可数判据（源自乐谱气口工程的泛化）。
