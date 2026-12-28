@@ -22,7 +22,8 @@ CLUSTERS = [
     ("乐谱与声音工程", "music.html", ("score-universal-ir", "bloom-scores", "duanxian")),
     ("形式化与精密拟合", "sylva.html", ("TOE-SYLVA", "sylva-", "PFE")),
     ("证据治理与审计", "audit.html", ("heng", "evidence-schema", "seam-audit",
-                                     "flow-topological-storage", "observer-method")),
+                                     "flow-topological-storage", "observer-method",
+                                     "agent-tool-audit", "scientific-typesetting-kit")),
     ("花园研究治理体系", "garden.html", ("garden-", "bloombloomgarden", "product-forge")),
 ]
 KEYWORD_FALLBACK = ("千界花园", "garden", "研究线")

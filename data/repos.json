@@ -1,17 +1,27 @@
 {
  "owner": "YIMENGLAOSHI",
- "retrieved_at": "2026-12-26T12:35:37Z",
- "count": 140,
+ "retrieved_at": "2026-12-28T06:22:21Z",
+ "count": 143,
  "repos": [
   {
    "name": "account-portal",
    "desc": "账号项目矩阵站点：六个工程集群的公开入口，逐页标注证据强度分级（L1-L5）",
-   "size_kb": 124,
+   "size_kb": 177,
    "language": "HTML",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-27",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/account-portal"
+  },
+  {
+   "name": "agent-tool-audit",
+   "desc": "Open spec + zero-dependency reference implementation for auditing whether model tool-call directives were actually executed (silent-drop detection, reverse declaration, content-addressed lineage).",
+   "size_kb": 0,
+   "language": "Python",
+   "pushed_at": "2026-12-28",
+   "visibility": "public",
+   "archived": false,
+   "url": "https://github.com/YIMENGLAOSHI/agent-tool-audit"
   },
   {
    "name": "ai-capsule",
@@ -26,9 +36,9 @@
   {
    "name": "ai-compute-audit",
    "desc": "?? AI ????????? v1.0(????????+??????+PUE ???)",
-   "size_kb": 28,
+   "size_kb": 37,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-28",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/ai-compute-audit"
@@ -96,9 +106,9 @@
   {
    "name": "bloombloomgarden",
    "desc": "千界花园（BloomBloomGarden）：Kimi 驱动的无界面研究工程控制系统，提供 Next.js 研究 API 与 Express 编排后端，覆盖研究任务、工作流、知识库、证据与审计。",
-   "size_kb": 96712,
+   "size_kb": 96484,
    "language": "TypeScript",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-27",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/bloombloomgarden"
@@ -116,9 +126,9 @@
   {
    "name": "cavegs-audit",
    "desc": "3DGS/NeRF ?????????:Chamfer/p95/?????? + ??????? + Cave-in-a-Box ??(scouting 04)",
-   "size_kb": 24,
+   "size_kb": 31,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-28",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/cavegs-audit"
@@ -166,9 +176,9 @@
   {
    "name": "conformance-kit",
    "desc": "Standards as code: cross-domain conformance kits and evidence receipts",
-   "size_kb": 656,
+   "size_kb": 891,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-28",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/conformance-kit"
@@ -182,6 +192,16 @@
    "visibility": "private",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/ctdna-internal-archive"
+  },
+  {
+   "name": "ctdna-interpretability-audit",
+   "desc": "Versioned source of the ctDNA interpretability-boundary paper (v2.5): reviewer-response patches, engine-held figure/table numbering via pandoc-crossref, and a stdlib-only internal-consistency selfcheck.",
+   "size_kb": 635,
+   "language": "Python",
+   "pushed_at": "2026-12-28",
+   "visibility": "public",
+   "archived": false,
+   "url": "https://github.com/YIMENGLAOSHI/ctdna-interpretability-audit"
   },
   {
    "name": "ctdna-modeling",
@@ -216,9 +236,9 @@
   {
    "name": "drive-gate-rav4",
    "desc": "自动适配任意车：opendbc 一手平台参数 + 49 CFR 571.135 法规制动下界 + vPIC VIN 质量；影子模式回执哈希链；LLM 只出建议、结构上没有执行字段",
-   "size_kb": 0,
+   "size_kb": 222,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-27",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/drive-gate-rav4"
@@ -226,9 +246,9 @@
   {
    "name": "drug-line",
    "desc": "Drug line: reproducible evaluation and polypharmacy evidence layer",
-   "size_kb": 751,
+   "size_kb": 753,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-27",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/drug-line"
@@ -236,7 +256,7 @@
   {
    "name": "eda-coverage-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 27,
+   "size_kb": 31,
    "language": "Python",
    "pushed_at": "2026-12-26",
    "visibility": "public",
@@ -256,7 +276,7 @@
   {
    "name": "evtol-cost-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 26,
+   "size_kb": 30,
    "language": "Python",
    "pushed_at": "2026-12-26",
    "visibility": "public",
@@ -306,9 +326,9 @@
   {
    "name": "frontier-watch",
    "desc": "Frontier protocol radar: distilled acceptance protocols gathered from public frontier discussions, mapped to this account's audit / garden / petro / SYLVA repositories.",
-   "size_kb": 133,
+   "size_kb": 248,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-28",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/frontier-watch"
@@ -706,7 +726,7 @@
   {
    "name": "garden-simulator",
    "desc": "工程相互作用模拟器：把花园各线当节点，用依赖/契约/冗余/失效传播/资源博弈规则推导涌现结论",
-   "size_kb": 241,
+   "size_kb": 265,
    "language": "Python",
    "pushed_at": "2026-12-26",
    "visibility": "public",
@@ -836,7 +856,7 @@
   {
    "name": "hopto-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 24,
+   "size_kb": 28,
    "language": "Python",
    "pushed_at": "2026-12-26",
    "visibility": "public",
@@ -866,9 +886,9 @@
   {
    "name": "leo-constellation-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 26,
+   "size_kb": 33,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-28",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/leo-constellation-audit"
@@ -876,9 +896,9 @@
   {
    "name": "materials-ria-audit",
    "desc": "RIA audit of materials-science claims & GitHub repos (Matbench metric-flip, Prophet, LK-99/Dias) with deterministic, reproducible criteria",
-   "size_kb": 244,
+   "size_kb": 252,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-28",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/materials-ria-audit"
@@ -886,9 +906,9 @@
   {
    "name": "medimaging-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 40,
+   "size_kb": 48,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-28",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/medimaging-audit"
@@ -896,9 +916,9 @@
   {
    "name": "minilidar-supply-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 72,
+   "size_kb": 79,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-28",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/minilidar-supply-audit"
@@ -1204,11 +1224,21 @@
    "url": "https://github.com/YIMENGLAOSHI/scholar-ip-kit"
   },
   {
+   "name": "scientific-typesetting-kit",
+   "desc": "Publication typesetting kit: vendored K-Dense scientific-visualization / venue-templates / uncertainty-and-units (MIT, pinned) + CJK styles, figure receipts, pandoc-crossref exports.",
+   "size_kb": 276,
+   "language": "Python",
+   "pushed_at": "2026-12-28",
+   "visibility": "public",
+   "archived": false,
+   "url": "https://github.com/YIMENGLAOSHI/scientific-typesetting-kit"
+  },
+  {
    "name": "score-universal-ir",
    "desc": "通用乐谱 IR：规则即数据的双向无损编解码 + 跨语料库 AI 桥接。任意记谱法以声明式规则接入，JSONL 训练语料随时投喂大模型（零依赖）",
-   "size_kb": 2157857,
+   "size_kb": 2086954,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-28",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/score-universal-ir"
@@ -1216,7 +1246,7 @@
   {
    "name": "seam-audit",
    "desc": "通用接缝审计器：把「分块生成再拼接」的接缝变成可数判据（源自 ScoreIR 气口工程的泛化）",
-   "size_kb": 133,
+   "size_kb": 137,
    "language": "Python",
    "pushed_at": "2026-12-26",
    "visibility": "public",
@@ -1226,9 +1256,9 @@
   {
    "name": "semi-equip-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 32,
+   "size_kb": 36,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-28",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/semi-equip-audit"
@@ -1236,9 +1266,9 @@
   {
    "name": "solid-state-audit",
    "desc": "???????????? v1.0(GB/T 43568-2026 ???+????+?????)",
-   "size_kb": 28,
+   "size_kb": 35,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-28",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/solid-state-audit"
@@ -1246,9 +1276,9 @@
   {
    "name": "surgical-robot-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 30,
+   "size_kb": 34,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-28",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/surgical-robot-audit"
@@ -1336,19 +1366,19 @@
   {
    "name": "TOE-Computational-Experiments",
    "desc": "统一实验契约 + E01 有限局域因果网络实验：预注册判据、五维验收闸、否证台账。SIMULATION_ONLY, evidence ceiling E4_local_numeric.",
-   "size_kb": 1480,
+   "size_kb": 3112,
    "language": "Python",
-   "pushed_at": "2026-12-26",
-   "visibility": "private",
+   "pushed_at": "2026-12-28",
+   "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/TOE-Computational-Experiments"
   },
   {
    "name": "TOE-SYLVA",
    "desc": "可审查的数学物理与形式化研究工程：以明确模型、机器证明、数值计算与证据治理研究跨尺度结构；不宣称已完成万物理论。",
-   "size_kb": 423426,
+   "size_kb": 423422,
    "language": "Lean",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-27",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/TOE-SYLVA"
@@ -1376,9 +1406,9 @@
   {
    "name": "vehicle-universal-ir",
    "desc": "通用载具中间表示（VehicleIR）与快慢双车道执行框架：物理裁决层与底盘无关，输入/输出按底盘冻结适配器，慢车道 LLM 永不进控制链。SIMULATION_ONLY v0.1。",
-   "size_kb": 432,
+   "size_kb": 433,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-27",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/vehicle-universal-ir"

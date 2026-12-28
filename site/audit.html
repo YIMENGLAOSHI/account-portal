@@ -251,6 +251,42 @@ max 型估计量在这份数据上一贯偏乐观。
   <p>来源感知的方法卡 + 证据边界测试：限定每条方法"能说到什么程度"。</p></div>
 </div>
 
+<h2>2026-12-28 新增：把"编号与结论"交给生成器</h2>
+<p>下面三仓同一天收尾，共同点是<strong>拒绝让正文与数据各写一遍</strong>。申报论文里出现过
+"正文说某单元最严重、表 4 里的数字更大"这类矛盾，根因是文字层和表格层各自手写；
+修复方式不是加一句勘误，而是把这类矛盾变成机器可判定项。</p>
+<div class="grid">
+  <div class="card"><h3>agent-tool-audit</h3>
+  <p class="tag">工具调用可审计规范 + 零依赖参考实现</p>
+  <p>只判一件事：模型交给工具/执行器的指令，有没有真的被执行。要求执行器<strong>反向申报</strong>每条指令状态
+  （<code>applied / dropped / overridden / degraded</code>），未申报或申报无证据一律按未生效处理；
+  <strong>没有校准集就没有资格判"通过"</strong>。含 G0–G5 五道门、I1–I4 四条不变量、
+  7 例手工撰写的黄金向量（其中 4 例是必须被抓到的负对照）。机制源自
+  <a href="https://github.com/YIMENGLAOSHI/FLORA">FLORA</a> 的 L1 契约层，执行器由 GPU 折叠引擎一般化为任意工具。
+  <br>证据等级 <span class="ok">L2 确定性复算</span>：CI 五条腿（ubuntu 3.12/3.13、ubuntu-22.04 3.9、
+  windows 3.12/3.13）全绿；本机另以 cp936 + <code>-X utf8=0</code> 复验，selftest 12/0、replay 7/0、
+  unittest 15 通过、doccheck 26/0。</p></div>
+
+  <div class="card"><h3>scientific-typesetting-kit</h3>
+  <p class="tag">出版级排版链路（含中文）</p>
+  <p>搬入 K-Dense <code>scientific-agent-skills</code>（MIT，钉 commit <code>e4e38c16</code>）的三个技能：
+  出图样式档案、期刊模板、JCGM 100/101 量规。自有新增是三件事：CJK 样式回退、
+  <strong>出图收据</strong>（每张图落盘同时写 PNG 的 SHA-256 与来源脚本，并固定
+  <code>compliance_claim: none</code>）、以及把图/表/公式编号交给 <code>pandoc-crossref</code> 的导出器。
+  <br>顺手量到一件有用的事：<code>palette_audit</code> 对它<strong>自己的</strong>论文默认 5 色给出
+  "10 组色对里 4 组灰度 ΔL* 不足"的结论——所以颜色不能单独承载信息，必须叠加 marker / 线型 / 直接标注。</p></div>
+
+  <div class="card"><h3>ctdna-interpretability-audit</h3>
+  <p class="tag">申报论文的版本化源（v2.5）</p>
+  <p>《纵向 ctDNA 定量结果的可解释性边界》的可复算源文件。评审意见第 9 条指出的表 4 矛盾已勘误
+  （删除"稀疏 500× 最严重"，改为绝对数与每有效 draw 发散率双序陈述），表 4 补上整数列与发散率列，
+  §3.2 新增双判据敏感性表并给出被删判据的通过域证明；<strong>正文零手写编号</strong>由 CI 断言强制。
+  <br>证据等级 <span class="warn">L2 内部一致性 / L3 原始数值不可独立复算</span>：论文关键输入 CSV
+  属受访问控制的内部归档（restricted，DOI <code>10.5281/zenodo.25325132</code>），
+  本仓 CI 只能验证论文<strong>内部</strong>一致性（表格算术、跨章节闭合、交叉引用闭合），
+  不能重算附录列出的原始数值——这两件事在该仓 README 里分开写，不混为一谈。</p></div>
+</div>
+
 <h2>流动拓扑存储：一次被自己推翻的结论</h2>
 <p>这个仓库最值得看的是它的<strong>更正过程</strong>，而不是结论：</p>
 <ul>

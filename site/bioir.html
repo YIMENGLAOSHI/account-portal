@@ -78,6 +78,12 @@ CI 零依赖，任何人在无网络环境可复跑。</p>
   <div class="card"><h3>evidence-schema</h3>
     <p class="tag">证据格式单一映射源</p>
     <p>五级量表、SHA-256 快照、状态词表——BioIR 的结论登记走同一套格式。</p></div>
+  <div class="card"><h3>ctdna-interpretability-audit</h3>
+    <p class="tag">申报论文源 v2.5 · 编号交给引擎</p>
+    <p>纵向 ctDNA 定量可解释性边界的论文源文件。设计层结论（两点设计下清除/释放速率不可辨识）
+    由 FIM 秩与剖面似然恒零给出，与患者数无关；论文自身的表格算术、跨章节数字闭合、
+    交叉引用闭合由零依赖 <code>selfcheck.py</code> 复算（74 项），CI 另断言正文零手写编号。
+    原始输入 CSV 属受控归档，本页不声称其可独立重算。</p></div>
 </div>
 
 <footer class="site">
