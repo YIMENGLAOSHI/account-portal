@@ -19,11 +19,12 @@ DATA = os.path.join(HERE, "data", "repos.json")
 CLUSTERS = [
     ("载具与实时裁决", "vehicle-ir.html", ("vehicle-universal-ir", "drive-gate")),
     ("跨物种基因契约", "bioir.html", ("bioir-spec", "genome-evolution", "ctdna")),
-    ("乐谱与声音工程", "music.html", ("score-universal-ir", "bloom-scores", "duanxian")),
+    ("乐谱与声音工程", "music.html", ("score-universal-ir", "bloom-scores", "duanxian", "spiral-studio")),
     ("形式化与精密拟合", "sylva.html", ("TOE-SYLVA", "sylva-", "PFE")),
     ("证据治理与审计", "audit.html", ("heng", "evidence-schema", "seam-audit",
                                      "flow-topological-storage", "observer-method",
-                                     "agent-tool-audit", "scientific-typesetting-kit")),
+                                     "agent-tool-audit", "scientific-typesetting-kit",
+                                     "bigym2-perception-audit", "flora-agent-kit")),
     ("花园研究治理体系", "garden.html", ("garden-", "bloombloomgarden", "product-forge")),
 ]
 KEYWORD_FALLBACK = ("千界花园", "garden", "研究线")
