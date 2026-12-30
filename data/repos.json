@@ -1,6 +1,6 @@
 {
  "owner": "YIMENGLAOSHI",
- "retrieved_at": "2026-12-30T11:26:13Z",
+ "retrieved_at": "2026-12-30T11:34:35Z",
  "count": 148,
  "repos": [
   {
@@ -1208,7 +1208,7 @@
    "desc": "浏览器内工作台：作曲引擎 + Try-it 工程仿真（FEM/梁/机构）。无后端，点开即用。",
    "size_kb": 220,
    "language": "HTML",
-   "pushed_at": "2026-12-29",
+   "pushed_at": "2026-12-30",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/qwenwork-workbench"
