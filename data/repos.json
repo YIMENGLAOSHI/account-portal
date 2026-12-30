@@ -1,12 +1,12 @@
 {
  "owner": "YIMENGLAOSHI",
- "retrieved_at": "2026-12-30T11:34:35Z",
+ "retrieved_at": "2026-12-30T13:46:29Z",
  "count": 148,
  "repos": [
   {
    "name": "account-portal",
    "desc": "账号项目矩阵站点：六个工程集群的公开入口，逐页标注证据强度分级（L1-L5）",
-   "size_kb": 216,
+   "size_kb": 221,
    "language": "HTML",
    "pushed_at": "2026-12-30",
    "visibility": "public",
@@ -56,7 +56,7 @@
   {
    "name": "ai-revit-refactored",
    "desc": "AI Revit refactored: C# Revit addin + MCP bridge + Blender-free semantic layer & MEP clash",
-   "size_kb": 3835,
+   "size_kb": 3867,
    "language": "Python",
    "pushed_at": "2026-12-30",
    "visibility": "public",
@@ -346,7 +346,7 @@
   {
    "name": "frontier-watch",
    "desc": "Frontier protocol radar: distilled acceptance protocols gathered from public frontier discussions, mapped to this account's audit / garden / petro / SYLVA repositories.",
-   "size_kb": 1476,
+   "size_kb": 1772,
    "language": "Python",
    "pushed_at": "2026-12-30",
    "visibility": "public",
@@ -666,9 +666,9 @@
   {
    "name": "garden-openbim-adapter",
    "desc": "BIM-IR | 一语义核+分层后端（Revit API/IFC/Speckle）+ 往返一致审计协议 | 千界花园",
-   "size_kb": 33302,
+   "size_kb": 33305,
    "language": "Python",
-   "pushed_at": "2026-12-29",
+   "pushed_at": "2026-12-30",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-openbim-adapter"
@@ -726,7 +726,7 @@
   {
    "name": "garden-sand3d-adapter",
    "desc": "Zero-dep USDA mesh parser + printability auditor that absorbs Sandflow sand3d outputs: watertight/winding/shell/build-volume verdicts, cross-checked against an existing auditor. 160 assets / 1,735 meshes sampled.",
-   "size_kb": 96,
+   "size_kb": 104,
    "language": "Python",
    "pushed_at": "2026-12-30",
    "visibility": "public",
@@ -926,7 +926,7 @@
   {
    "name": "materials-ria-audit",
    "desc": "RIA audit of materials-science claims & GitHub repos (Matbench metric-flip, Prophet, LK-99/Dias) with deterministic, reproducible criteria",
-   "size_kb": 277,
+   "size_kb": 283,
    "language": "Python",
    "pushed_at": "2026-12-30",
    "visibility": "public",
@@ -936,7 +936,7 @@
   {
    "name": "medimaging-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 62,
+   "size_kb": 66,
    "language": "Python",
    "pushed_at": "2026-12-30",
    "visibility": "public",
@@ -1206,7 +1206,7 @@
   {
    "name": "qwenwork-workbench",
    "desc": "浏览器内工作台：作曲引擎 + Try-it 工程仿真（FEM/梁/机构）。无后端，点开即用。",
-   "size_kb": 220,
+   "size_kb": 223,
    "language": "HTML",
    "pushed_at": "2026-12-30",
    "visibility": "public",
@@ -1296,7 +1296,7 @@
   {
    "name": "semi-equip-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 42,
+   "size_kb": 45,
    "language": "Python",
    "pushed_at": "2026-12-30",
    "visibility": "public",
@@ -1316,7 +1316,7 @@
   {
    "name": "spiral-studio",
    "desc": "一句话到成品钢琴曲：LLM 参数翻译 + 确定性作曲引擎 + 48k 多力度渲染 + 五线谱 HTML + 门禁账",
-   "size_kb": 45,
+   "size_kb": 51,
    "language": "Python",
    "pushed_at": "2026-12-30",
    "visibility": "public",
@@ -1416,7 +1416,7 @@
   {
    "name": "TOE-Computational-Experiments",
    "desc": "统一实验契约 + E01 有限局域因果网络实验：预注册判据、五维验收闸、否证台账。SIMULATION_ONLY, evidence ceiling E4_local_numeric.",
-   "size_kb": 7454,
+   "size_kb": 7679,
    "language": "Python",
    "pushed_at": "2026-12-30",
    "visibility": "public",
