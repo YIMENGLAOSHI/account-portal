@@ -1,14 +1,14 @@
 {
  "owner": "YIMENGLAOSHI",
- "retrieved_at": "2026-12-29T14:04:04Z",
- "count": 146,
+ "retrieved_at": "2026-12-30T04:49:34Z",
+ "count": 148,
  "repos": [
   {
    "name": "account-portal",
    "desc": "账号项目矩阵站点：六个工程集群的公开入口，逐页标注证据强度分级（L1-L5）",
-   "size_kb": 204,
+   "size_kb": 213,
    "language": "HTML",
-   "pushed_at": "2026-12-28",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/account-portal"
@@ -36,9 +36,9 @@
   {
    "name": "ai-compute-audit",
    "desc": "?? AI ????????? v1.0(????????+??????+PUE ???)",
-   "size_kb": 40,
+   "size_kb": 46,
    "language": "Python",
-   "pushed_at": "2026-12-29",
+   "pushed_at": "2026-12-30",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/ai-compute-audit"
@@ -56,7 +56,7 @@
   {
    "name": "ai-revit-refactored",
    "desc": "AI Revit refactored: C# Revit addin + MCP bridge + Blender-free semantic layer & MEP clash",
-   "size_kb": 3241,
+   "size_kb": 3832,
    "language": "Python",
    "pushed_at": "2026-12-29",
    "visibility": "public",
@@ -86,7 +86,7 @@
   {
    "name": "bigym2-perception-audit",
    "desc": "Static audit of how many agent-written robot policies in BiGym 2.0 use vision: 389 policies, 20 tasks, 7 agents. Zero third-party deps, no simulation.",
-   "size_kb": 0,
+   "size_kb": 81,
    "language": "Python",
    "pushed_at": "2026-12-29",
    "visibility": "public",
@@ -106,7 +106,7 @@
   {
    "name": "bloom-scores",
    "desc": "Bloom Scores | 十四套件乐谱工程源（MIDI+总谱PDF+制作报告；母带另存）| 千界花园",
-   "size_kb": 242720,
+   "size_kb": 242729,
    "language": "Python",
    "pushed_at": "2026-12-29",
    "visibility": "public",
@@ -236,9 +236,9 @@
   {
    "name": "delivery-os",
    "desc": "Delivery OS: pilot charters, acceptance receipts and handover templates",
-   "size_kb": 111,
+   "size_kb": 121,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/delivery-os"
@@ -266,7 +266,7 @@
   {
    "name": "eda-coverage-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 36,
+   "size_kb": 38,
    "language": "Python",
    "pushed_at": "2026-12-29",
    "visibility": "public",
@@ -276,9 +276,9 @@
   {
    "name": "evidence-schema",
    "desc": "YIMENGLAOSHI 生态 7 个业务仓证据格式的单一映射源：五级量表、SHA-256 快照、UPSTREAM 登记、八要素策略块、六维分评，以及 7/7 业务仓格式映射（bloombloomgarden 与 TOE-SYLVA 为低保真，带不可自动升级硬边界）。只放规范与校验器，不放业务代码。",
-   "size_kb": 14436,
+   "size_kb": 14447,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/evidence-schema"
@@ -286,7 +286,7 @@
   {
    "name": "evtol-cost-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 36,
+   "size_kb": 38,
    "language": "Python",
    "pushed_at": "2026-12-29",
    "visibility": "public",
@@ -346,9 +346,9 @@
   {
    "name": "frontier-watch",
    "desc": "Frontier protocol radar: distilled acceptance protocols gathered from public frontier discussions, mapped to this account's audit / garden / petro / SYLVA repositories.",
-   "size_kb": 524,
+   "size_kb": 1161,
    "language": "Python",
-   "pushed_at": "2026-12-29",
+   "pushed_at": "2026-12-30",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/frontier-watch"
@@ -356,9 +356,9 @@
   {
    "name": "fyp109-map",
    "desc": "15th Five-Year Plan 109 projects: source-verified mission map and capability gaps",
-   "size_kb": 107,
+   "size_kb": 118,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/fyp109-map"
@@ -386,9 +386,9 @@
   {
    "name": "garden-audit-live",
    "desc": "N3 | 公开文献主张审计试点 | 千界花园 N 系",
-   "size_kb": 52,
+   "size_kb": 61,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-audit-live"
@@ -436,9 +436,9 @@
   {
    "name": "garden-claimcheck",
    "desc": "I2 | 引文-主张完整性核对器 | 千界花园 I 系",
-   "size_kb": 51,
+   "size_kb": 59,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-claimcheck"
@@ -446,7 +446,7 @@
   {
    "name": "garden-contamination",
    "desc": "K2 | LLM 评测污染检查器 | 千界花园 K 系",
-   "size_kb": 103,
+   "size_kb": 140,
    "language": "Python",
    "pushed_at": "2026-12-29",
    "visibility": "public",
@@ -456,9 +456,9 @@
   {
    "name": "garden-crosswalk",
    "desc": "跨线映射表：数据/判据/失效模式/契约在 27 条线之间的精确对应关系",
-   "size_kb": 34,
+   "size_kb": 43,
    "language": "",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-crosswalk"
@@ -466,9 +466,9 @@
   {
    "name": "garden-demo",
    "desc": "端到端演示：一条完整主张从提出→预注册→实验→判 null→登记→元审计",
-   "size_kb": 28,
+   "size_kb": 37,
    "language": "",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-demo"
@@ -476,9 +476,9 @@
   {
    "name": "garden-device-briefs",
    "desc": "P1-P6 | 自供能器件专利交底书（公开模板，账号不持权）| 千界花园",
-   "size_kb": 6515,
+   "size_kb": 6522,
    "language": "",
-   "pushed_at": "2026-12-25",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-device-briefs"
@@ -496,9 +496,9 @@
   {
    "name": "garden-enclosure",
    "desc": "G1 复合封装便携存储样机：合成热源法迭代热结构 + 分级跌落 + 数据哈希校验；含 HAMR 采购验证工作包",
-   "size_kb": 61,
+   "size_kb": 69,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-enclosure"
@@ -506,9 +506,9 @@
   {
    "name": "garden-entropy-protocol",
    "desc": "H1 | 忆阻器熵源/PUF 评估协议与判据（外协执行）",
-   "size_kb": 40,
+   "size_kb": 49,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-entropy-protocol"
@@ -546,9 +546,9 @@
   {
    "name": "garden-forecast-null",
    "desc": "J2 | 预测类主张零模型协议 | 千界花园 J 系",
-   "size_kb": 40,
+   "size_kb": 48,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-forecast-null"
@@ -586,9 +586,9 @@
   {
    "name": "garden-index",
    "desc": "千界花园全花园目录（自动生成）：24 条研究线/公共品线的入口 | auto-generated catalog",
-   "size_kb": 276,
+   "size_kb": 285,
    "language": "Python",
-   "pushed_at": "2026-12-28",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-index"
@@ -606,9 +606,9 @@
   {
    "name": "garden-matfalsify",
    "desc": "I1 | 材料假设证伪流水线（FLORA 模式的材料推广） | 千界花园 I 系",
-   "size_kb": 38,
+   "size_kb": 47,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-matfalsify"
@@ -626,9 +626,9 @@
   {
    "name": "garden-memristor",
    "desc": "G3 氧化物忆阻器模拟突触：形成窗口→统计状态数→保持与读干扰→STDP 判据与零对照→阵列串扰；仿真侧用 aihwkit/MemTorch 先行",
-   "size_kb": 54,
+   "size_kb": 65,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-memristor"
@@ -646,9 +646,9 @@
   {
    "name": "garden-null-registry",
    "desc": "H9 | 负结果与零模型公开登记库",
-   "size_kb": 76,
+   "size_kb": 85,
    "language": "Python",
-   "pushed_at": "2026-12-25",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-null-registry"
@@ -656,9 +656,9 @@
   {
    "name": "garden-nv-char",
    "desc": "G4 NV 量子辅助表征：校准线→正向模型→伪影分离→不可测清单；为 G2/G3 提供测量服务",
-   "size_kb": 52,
+   "size_kb": 61,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-nv-char"
@@ -686,9 +686,9 @@
   {
    "name": "garden-opt-baseline",
    "desc": "K1 | 优化/RL 主张的预算对齐对照协议 | 千界花园 K 系",
-   "size_kb": 37,
+   "size_kb": 48,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-opt-baseline"
@@ -696,9 +696,9 @@
   {
    "name": "garden-pipeline",
    "desc": "M1 | 预注册→实验→零模型→五态→null 登记→元审计，一条命令串完 24 条线的公共底座 | 千界花园 M 系",
-   "size_kb": 32,
+   "size_kb": 40,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-pipeline"
@@ -716,12 +716,22 @@
   {
    "name": "garden-registry",
    "desc": "花园自身运营登记：34 仓状态机、依赖需求、可开工判定",
-   "size_kb": 106,
+   "size_kb": 115,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-registry"
+  },
+  {
+   "name": "garden-sand3d-adapter",
+   "desc": "Zero-dep USDA mesh parser + printability auditor that absorbs Sandflow sand3d outputs: watertight/winding/shell/build-volume verdicts, cross-checked against an existing auditor. 160 assets / 1,735 meshes sampled.",
+   "size_kb": 0,
+   "language": "Python",
+   "pushed_at": "2026-12-30",
+   "visibility": "public",
+   "archived": false,
+   "url": "https://github.com/YIMENGLAOSHI/garden-sand3d-adapter"
   },
   {
    "name": "garden-self-audit",
@@ -746,7 +756,7 @@
   {
    "name": "garden-simulator",
    "desc": "工程相互作用模拟器：把花园各线当节点，用依赖/契约/冗余/失效传播/资源博弈规则推导涌现结论",
-   "size_kb": 274,
+   "size_kb": 287,
    "language": "Python",
    "pushed_at": "2026-12-29",
    "visibility": "public",
@@ -786,9 +796,9 @@
   {
    "name": "garden-templates",
    "desc": "领域专用模板包：材料/器件/AI/审计四大领域各一套可 fork 的全套模板",
-   "size_kb": 31,
+   "size_kb": 39,
    "language": "",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-templates"
@@ -816,9 +826,9 @@
   {
    "name": "garden-xai-falsify",
    "desc": "M3 | SHAP/LIME 等解释方法的忠实性检验：随机特征扰动/特征删除/反事实替换后解释是否稳定 | 千界花园 M 系",
-   "size_kb": 29,
+   "size_kb": 38,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/garden-xai-falsify"
@@ -906,7 +916,7 @@
   {
    "name": "leo-constellation-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 36,
+   "size_kb": 38,
    "language": "Python",
    "pushed_at": "2026-12-29",
    "visibility": "public",
@@ -916,9 +926,9 @@
   {
    "name": "materials-ria-audit",
    "desc": "RIA audit of materials-science claims & GitHub repos (Matbench metric-flip, Prophet, LK-99/Dias) with deterministic, reproducible criteria",
-   "size_kb": 259,
+   "size_kb": 271,
    "language": "Python",
-   "pushed_at": "2026-12-29",
+   "pushed_at": "2026-12-30",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/materials-ria-audit"
@@ -926,9 +936,9 @@
   {
    "name": "medimaging-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 51,
+   "size_kb": 56,
    "language": "Python",
-   "pushed_at": "2026-12-29",
+   "pushed_at": "2026-12-30",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/medimaging-audit"
@@ -936,7 +946,7 @@
   {
    "name": "minilidar-supply-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 82,
+   "size_kb": 85,
    "language": "Python",
    "pushed_at": "2026-12-29",
    "visibility": "public",
@@ -986,9 +996,9 @@
   {
    "name": "onefact",
    "desc": "API contract single source of truth: compile SDK/tests/changelog, semver gate, reproducible capsules",
-   "size_kb": 160,
+   "size_kb": 169,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/onefact"
@@ -1006,9 +1016,9 @@
   {
    "name": "petro-bio-platform",
    "desc": "糖/呋喃/油脂平台分子 PLA/PHA/FDCA/HMF 基准",
-   "size_kb": 43,
+   "size_kb": 52,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/petro-bio-platform"
@@ -1036,9 +1046,9 @@
   {
    "name": "petro-dac-cu",
    "desc": "DAC→燃料/化学品(DACCU)真实产业链+成本模型",
-   "size_kb": 44,
+   "size_kb": 52,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/petro-dac-cu"
@@ -1086,9 +1096,9 @@
   {
    "name": "petro-mda",
    "desc": "甲烷无氧芳构化 催化剂连续再生+动力学/寿命数据集",
-   "size_kb": 39,
+   "size_kb": 48,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/petro-mda"
@@ -1146,9 +1156,9 @@
   {
    "name": "petro-saf",
    "desc": "可持续航空燃料多路线 LCA/TEA 对比",
-   "size_kb": 37,
+   "size_kb": 48,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/petro-saf"
@@ -1176,9 +1186,9 @@
   {
    "name": "product-forge",
    "desc": "AI 产物 → 可验证、可交付产品的通用平台（monorepo：core 平台能力 + verticals 行业垂直）",
-   "size_kb": 1707,
+   "size_kb": 1730,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/product-forge"
@@ -1194,9 +1204,19 @@
    "url": "https://github.com/YIMENGLAOSHI/proof-kernel-m0"
   },
   {
+   "name": "qwenwork-workbench",
+   "desc": "浏览器内工作台：作曲引擎 + Try-it 工程仿真（FEM/梁/机构）。无后端，点开即用。",
+   "size_kb": 220,
+   "language": "HTML",
+   "pushed_at": "2026-12-29",
+   "visibility": "public",
+   "archived": false,
+   "url": "https://github.com/YIMENGLAOSHI/qwenwork-workbench"
+  },
+  {
    "name": "research-os",
    "desc": "科研+产品流水线：S0–S9、四门五态、猜想登记册与开放模板（千界花园方法层）",
-   "size_kb": 78,
+   "size_kb": 79,
    "language": "Python",
    "pushed_at": "2026-12-29",
    "visibility": "public",
@@ -1206,9 +1226,9 @@
   {
    "name": "ria-instruments",
    "desc": "RIA 审计复算脚本：产出 evidence-schema 中每个已发布数字的生成器，附锚点与已知陷阱（generate-don't-author）",
-   "size_kb": 301,
+   "size_kb": 309,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/ria-instruments"
@@ -1226,9 +1246,9 @@
   {
    "name": "scale-origination-killtest",
    "desc": "窄可证伪 pilot：把 TOE-SYLVA framework/09 的 M_W“涌现推导”判成拟合（Lean 无公理定理 + 可复算负对照）。MIT。",
-   "size_kb": 44,
+   "size_kb": 53,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/scale-origination-killtest"
@@ -1256,9 +1276,9 @@
   {
    "name": "score-universal-ir",
    "desc": "通用乐谱 IR：规则即数据的双向无损编解码 + 跨语料库 AI 桥接。任意记谱法以声明式规则接入，JSONL 训练语料随时投喂大模型（零依赖）",
-   "size_kb": 2086954,
+   "size_kb": 2086973,
    "language": "Python",
-   "pushed_at": "2026-12-28",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/score-universal-ir"
@@ -1276,9 +1296,9 @@
   {
    "name": "semi-equip-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 39,
+   "size_kb": 42,
    "language": "Python",
-   "pushed_at": "2026-12-29",
+   "pushed_at": "2026-12-30",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/semi-equip-audit"
@@ -1286,7 +1306,7 @@
   {
    "name": "solid-state-audit",
    "desc": "???????????? v1.0(GB/T 43568-2026 ???+????+?????)",
-   "size_kb": 38,
+   "size_kb": 45,
    "language": "Python",
    "pushed_at": "2026-12-29",
    "visibility": "public",
@@ -1306,7 +1326,7 @@
   {
    "name": "surgical-robot-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 37,
+   "size_kb": 40,
    "language": "Python",
    "pushed_at": "2026-12-29",
    "visibility": "public",
@@ -1366,9 +1386,9 @@
   {
    "name": "sylva-sfra",
    "desc": "SFRA - Statistical Forensics Reliability Audit: falsifiable evaluation of GRIM/statcheck-style deterministic data-integrity forensics on retracted vs clean RCTs",
-   "size_kb": 34324,
+   "size_kb": 34337,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/sylva-sfra"
@@ -1376,9 +1396,9 @@
   {
    "name": "sylva-sva",
    "desc": "SVA - Splicing Variant Audit: falsifiable third-party audit of splice-variant predictors (base-rate aware, position-baseline anchored). RIA layer 6. CPU-only, no model weights redistributed.",
-   "size_kb": 79,
+   "size_kb": 90,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/sylva-sva"
@@ -1386,9 +1406,9 @@
   {
    "name": "sylva-vea",
    "desc": "VEA - Variant Effect Audit: falsifiable third-party audit of variant effect predictors (ProteinGym/ClinVar), RIA layer 5. CPU-only, base-rate aware.",
-   "size_kb": 94,
+   "size_kb": 103,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/sylva-vea"
@@ -1396,9 +1416,9 @@
   {
    "name": "TOE-Computational-Experiments",
    "desc": "统一实验契约 + E01 有限局域因果网络实验：预注册判据、五维验收闸、否证台账。SIMULATION_ONLY, evidence ceiling E4_local_numeric.",
-   "size_kb": 5120,
+   "size_kb": 7211,
    "language": "Python",
-   "pushed_at": "2026-12-29",
+   "pushed_at": "2026-12-30",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/TOE-Computational-Experiments"
@@ -1406,9 +1426,9 @@
   {
    "name": "TOE-SYLVA",
    "desc": "可审查的数学物理与形式化研究工程：以明确模型、机器证明、数值计算与证据治理研究跨尺度结构；不宣称已完成万物理论。",
-   "size_kb": 423422,
+   "size_kb": 423452,
    "language": "Lean",
-   "pushed_at": "2026-12-27",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/TOE-SYLVA"
@@ -1426,9 +1446,9 @@
   {
    "name": "urban-rural-cluster-sim",
    "desc": "城乡发展模式层级组合与城市群动态仿真：模型 + 全网实证验证与阈值修正（Myrdal-Hirschman / 新安江 / 撤点并校 / 收缩城市 / 韧性网络）",
-   "size_kb": 65439,
+   "size_kb": 65468,
    "language": "Python",
-   "pushed_at": "2026-12-26",
+   "pushed_at": "2026-12-29",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/urban-rural-cluster-sim"
