@@ -1,14 +1,14 @@
 {
  "owner": "YIMENGLAOSHI",
- "retrieved_at": "2026-12-30T04:49:34Z",
+ "retrieved_at": "2026-12-30T11:26:13Z",
  "count": 148,
  "repos": [
   {
    "name": "account-portal",
    "desc": "账号项目矩阵站点：六个工程集群的公开入口，逐页标注证据强度分级（L1-L5）",
-   "size_kb": 213,
+   "size_kb": 216,
    "language": "HTML",
-   "pushed_at": "2026-12-29",
+   "pushed_at": "2026-12-30",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/account-portal"
@@ -35,7 +35,7 @@
   },
   {
    "name": "ai-compute-audit",
-   "desc": "?? AI ????????? v1.0(????????+??????+PUE ???)",
+   "desc": "国产 AI 算力「同口径基准」审计 v1.0（四项边界声明协议 + 四类数据分栏审计 + PUE 口径）",
    "size_kb": 46,
    "language": "Python",
    "pushed_at": "2026-12-30",
@@ -56,9 +56,9 @@
   {
    "name": "ai-revit-refactored",
    "desc": "AI Revit refactored: C# Revit addin + MCP bridge + Blender-free semantic layer & MEP clash",
-   "size_kb": 3832,
+   "size_kb": 3835,
    "language": "Python",
-   "pushed_at": "2026-12-29",
+   "pushed_at": "2026-12-30",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/ai-revit-refactored"
@@ -125,7 +125,7 @@
   },
   {
    "name": "cave-slam-bench",
-   "desc": "?? 2D LiDAR SLAM ??(????):??????????? + ???????,J1-J4 ??? + C1/C2 ???(scouting 03)",
+   "desc": "地下 2D LiDAR SLAM 基准（合成隧道版）：零依赖 seed 固定逐位可复现 + 旋转累积完整度与走廊漂移，J1-J4 判据 + C1/C2 成立（scouting 03）",
    "size_kb": 91,
    "language": "Python",
    "pushed_at": "2026-12-26",
@@ -135,7 +135,7 @@
   },
   {
    "name": "cavegs-audit",
-   "desc": "3DGS/NeRF ?????????:Chamfer/p95/?????? + ??????? + Cave-in-a-Box ??(scouting 04)",
+   "desc": "3DGS/NeRF 洞穴重建几何审计器：Chamfer/p95/阈值内点率 + 预注册判据判定 + Cave-in-a-Box 负对照（scouting 04）",
    "size_kb": 35,
    "language": "Python",
    "pushed_at": "2026-12-29",
@@ -155,7 +155,7 @@
   },
   {
    "name": "cavewire",
-   "desc": "???????????:????/?????/??/UHF ??????????(scouting 06)",
+   "desc": "洞穴系留复合绳物理仿真：供电（铜阻压降）/质量（线密度）/抗拉（凯夫拉加强芯）/通信（UHF 路径损耗）四约束可行域（scouting 06）",
    "size_kb": 16,
    "language": "Python",
    "pushed_at": "2026-12-25",
@@ -346,7 +346,7 @@
   {
    "name": "frontier-watch",
    "desc": "Frontier protocol radar: distilled acceptance protocols gathered from public frontier discussions, mapped to this account's audit / garden / petro / SYLVA repositories.",
-   "size_kb": 1161,
+   "size_kb": 1476,
    "language": "Python",
    "pushed_at": "2026-12-30",
    "visibility": "public",
@@ -726,7 +726,7 @@
   {
    "name": "garden-sand3d-adapter",
    "desc": "Zero-dep USDA mesh parser + printability auditor that absorbs Sandflow sand3d outputs: watertight/winding/shell/build-volume verdicts, cross-checked against an existing auditor. 160 assets / 1,735 meshes sampled.",
-   "size_kb": 0,
+   "size_kb": 96,
    "language": "Python",
    "pushed_at": "2026-12-30",
    "visibility": "public",
@@ -875,7 +875,7 @@
   },
   {
    "name": "hoptether",
-   "desc": "HopTether ??-??????:???????(360??)+ ????? + ???????(scouting 01 ???)",
+   "desc": "HopTether 跳跃-系留耦合验证：零硬件仿真 360 格点摆振判据（横跳全灭→必须垂直跳）+ 名义工况可行域（scouting 01）",
    "size_kb": 29,
    "language": "Python",
    "pushed_at": "2026-12-25",
@@ -926,7 +926,7 @@
   {
    "name": "materials-ria-audit",
    "desc": "RIA audit of materials-science claims & GitHub repos (Matbench metric-flip, Prophet, LK-99/Dias) with deterministic, reproducible criteria",
-   "size_kb": 271,
+   "size_kb": 277,
    "language": "Python",
    "pushed_at": "2026-12-30",
    "visibility": "public",
@@ -936,7 +936,7 @@
   {
    "name": "medimaging-audit",
    "desc": "scouting execution line (see garden-feasibility)",
-   "size_kb": 56,
+   "size_kb": 62,
    "language": "Python",
    "pushed_at": "2026-12-30",
    "visibility": "public",
@@ -1216,9 +1216,9 @@
   {
    "name": "research-os",
    "desc": "科研+产品流水线：S0–S9、四门五态、猜想登记册与开放模板（千界花园方法层）",
-   "size_kb": 79,
+   "size_kb": 82,
    "language": "Python",
-   "pushed_at": "2026-12-29",
+   "pushed_at": "2026-12-30",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/research-os"
@@ -1305,7 +1305,7 @@
   },
   {
    "name": "solid-state-audit",
-   "desc": "???????????? v1.0(GB/T 43568-2026 ???+????+?????)",
+   "desc": "固态电池「量产承诺分级」审计 v1.0（GB/T 43568-2026 三分类判据 + E0-E4 证据分级 + AI 假新闻可证伪案例）",
    "size_kb": 45,
    "language": "Python",
    "pushed_at": "2026-12-29",
@@ -1318,7 +1318,7 @@
    "desc": "一句话到成品钢琴曲：LLM 参数翻译 + 确定性作曲引擎 + 48k 多力度渲染 + 五线谱 HTML + 门禁账",
    "size_kb": 45,
    "language": "Python",
-   "pushed_at": "2026-12-29",
+   "pushed_at": "2026-12-30",
    "visibility": "public",
    "archived": false,
    "url": "https://github.com/YIMENGLAOSHI/spiral-studio"
@@ -1416,7 +1416,7 @@
   {
    "name": "TOE-Computational-Experiments",
    "desc": "统一实验契约 + E01 有限局域因果网络实验：预注册判据、五维验收闸、否证台账。SIMULATION_ONLY, evidence ceiling E4_local_numeric.",
-   "size_kb": 7211,
+   "size_kb": 7454,
    "language": "Python",
    "pushed_at": "2026-12-30",
    "visibility": "public",
