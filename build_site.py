@@ -63,7 +63,7 @@ def build_repos_page(snap, clusters):
         label, page = classify(r["name"], r["desc"])
         flag = []
         if r["archived"]:
-            flag.append('<span class="warn">archived</span>')
+            flag.append('<span class="warn">archived · 已封存（Actions/Dependabot 关）</span>')
         if r["visibility"] == "private":
             flag.append('<span class="bad">private</span>')
         desc = html.escape(r["desc"]) if r["desc"] else '<span class="src">（无描述）</span>'
@@ -86,7 +86,7 @@ def build_repos_page(snap, clusters):
 <body><div class="wrap">
 <header class="site">
   <h1>全量仓库索引</h1>
-  <p class="lede">共 <b>%d</b> 个仓库（public %d / archived %d）。
+  <p class="lede">共 <b>%d</b> 个仓库（public %d / archived %d）。已归档仓已于 <b>2026-12-31</b> 封存：Actions 与 Dependabot 均已关闭，防止归档后 CI 空跑与告警噪音（plan2 P2 封存）。
   数据源：<code>data/repos.json</code>，快照时间 <code>%s</code>，由 <code>fetch_repos.py</code>
   从 GitHub API 抓取后由 <code>build_site.py</code> 生成——本页所有数字均为程序生成，非手写。</p>
 </header>
